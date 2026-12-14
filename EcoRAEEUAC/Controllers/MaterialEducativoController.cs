@@ -7,7 +7,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace EcoRAEEUAC.Controllers
 {
-    [Authorize]
+    [Authorize(Roles = "Administrador")]
     public class MaterialEducativoController : Controller
     {
         private readonly AppDbContext _db;

@@ -28,10 +28,13 @@
                 <div class="collapse navbar-collapse" id="navEco">
                     <ul class="navbar-nav ms-auto">
                         <li class="nav-item"><a class="nav-link" asp-controller="Campanas" asp-action="Index"><i class="bi bi-flag me-1"></i>Campañas</a></li>
-                        <li class="nav-item"><a class="nav-link" asp-controller="Participantes" asp-action="Index"><i class="bi bi-people me-1"></i>Participantes</a></li>
-                        <li class="nav-item"><a class="nav-link" asp-controller="MaterialEducativo" asp-action="Index"><i class="bi bi-journal-richtext me-1"></i>Material educativo</a></li>
-                        <li class="nav-item"><a class="nav-link" asp-controller="Recoleccion" asp-action="Index"><i class="bi bi-trash3 me-1"></i>Recolección RAEE</a></li>
-                        <li class="nav-item"><a class="nav-link" asp-controller="Reportes" asp-action="Index"><i class="bi bi-bar-chart-line me-1"></i>Reportes</a></li>
+                        @if (User.IsInRole("Administrador"))
+                        {
+                            <li class="nav-item"><a class="nav-link" asp-controller="Participantes" asp-action="Index"><i class="bi bi-people me-1"></i>Participantes</a></li>
+                            <li class="nav-item"><a class="nav-link" asp-controller="MaterialEducativo" asp-action="Index"><i class="bi bi-journal-richtext me-1"></i>Material educativo</a></li>
+                            <li class="nav-item"><a class="nav-link" asp-controller="Recoleccion" asp-action="Index"><i class="bi bi-trash3 me-1"></i>Recolección RAEE</a></li>
+                            <li class="nav-item"><a class="nav-link" asp-controller="Reportes" asp-action="Index"><i class="bi bi-bar-chart-line me-1"></i>Reportes</a></li>
+                        }
                     </ul>
                     <ul class="navbar-nav ms-lg-3 align-items-lg-center">
                         @if (User.Identity?.IsAuthenticated == true)

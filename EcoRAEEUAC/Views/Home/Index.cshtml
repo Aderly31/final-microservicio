@@ -59,32 +59,44 @@
             <span class="index-go">Ingresar →</span>
         </a>
     </li>
-    <li class="index-item accent-institucional">
-        <a asp-controller="Participantes" asp-action="Index" class="index-link">
-            <span class="index-title">Participantes</span>
-            <span class="index-text">Estudiantes, docentes responsables y ciudadanos beneficiarios por campaña.</span>
-            <span class="index-go">Ingresar →</span>
-        </a>
-    </li>
-    <li class="index-item accent-oro">
-        <a asp-controller="MaterialEducativo" asp-action="Index" class="index-link">
-            <span class="index-title">Material educativo</span>
-            <span class="index-text">Infografías, videos, documentos PDF y noticias ambientales.</span>
-            <span class="index-go">Ingresar →</span>
-        </a>
-    </li>
-    <li class="index-item accent-andino">
-        <a asp-controller="Recoleccion" asp-action="Index" class="index-link">
-            <span class="index-title">Recolección RAEE</span>
-            <span class="index-text">Tipo de residuo, cantidad recolectada, lugar y fecha.</span>
-            <span class="index-go">Ingresar →</span>
-        </a>
-    </li>
-    <li class="index-item accent-vino">
-        <a asp-controller="Reportes" asp-action="Index" class="index-link">
-            <span class="index-title">Reportes e indicadores</span>
-            <span class="index-text">Participantes por campaña, RAEE recolectado e indicadores de impacto.</span>
-            <span class="index-go">Ver reportes →</span>
-        </a>
-    </li>
+    @if (User.IsInRole("Administrador"))
+    {
+        <li class="index-item accent-institucional">
+            <a asp-controller="Participantes" asp-action="Index" class="index-link">
+                <span class="index-title">Participantes</span>
+                <span class="index-text">Estudiantes, docentes responsables y ciudadanos beneficiarios por campaña.</span>
+                <span class="index-go">Ingresar →</span>
+            </a>
+        </li>
+        <li class="index-item accent-oro">
+            <a asp-controller="MaterialEducativo" asp-action="Index" class="index-link">
+                <span class="index-title">Material educativo</span>
+                <span class="index-text">Infografías, videos, documentos PDF y noticias ambientales.</span>
+                <span class="index-go">Ingresar →</span>
+            </a>
+        </li>
+        <li class="index-item accent-andino">
+            <a asp-controller="Recoleccion" asp-action="Index" class="index-link">
+                <span class="index-title">Recolección RAEE</span>
+                <span class="index-text">Tipo de residuo, cantidad recolectada, lugar y fecha.</span>
+                <span class="index-go">Ingresar →</span>
+            </a>
+        </li>
+        <li class="index-item accent-vino">
+            <a asp-controller="Reportes" asp-action="Index" class="index-link">
+                <span class="index-title">Reportes e indicadores</span>
+                <span class="index-text">Participantes por campaña, RAEE recolectado e indicadores de impacto.</span>
+                <span class="index-go">Ver reportes →</span>
+            </a>
+        </li>
+    }
+    else if (User.Identity?.IsAuthenticated == true)
+    {
+        <li class="index-item accent-institucional">
+            <span class="index-link" style="cursor:default;">
+                <span class="index-title">¿Quieres participar?</span>
+                <span class="index-text">Entra a una campaña y usa el botón «Inscribirme» para registrarte como participante.</span>
+            </span>
+        </li>
+    }
 </ul>

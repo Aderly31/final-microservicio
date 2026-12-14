@@ -85,5 +85,9 @@
     {
         <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-outline-primary"><i class="bi bi-pencil"></i> Editar</a>
     }
+    else
+    {
+        <a asp-action="Inscribirme" asp-route-id="@Model.Id" class="btn btn-eco"><i class="bi bi-person-plus"></i> Inscribirme</a>
+    }
     <a asp-action="Index" class="btn btn-outline-secondary">Volver al listado</a>
 </div>

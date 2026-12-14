@@ -1,6 +1,7 @@
 using EcoRAEEUAC.Data;
 using EcoRAEEUAC.Models;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
@@ -10,7 +11,8 @@ namespace EcoRAEEUAC.Controllers
     public class CampanasController : Controller
     {
         private readonly AppDbContext _db;
-        public CampanasController(AppDbContext db) => _db = db;
+        private readonly UserManager<ApplicationUser> _userManager;
+        public CampanasController(AppDbContext db, UserManager<ApplicationUser> userManager) { _db = db; _userManager = userManager; }
 
         // GET /Campanas  (búsqueda opcional por nombre o lugar)
         public async Task<IActionResult> Index(string? buscar)
@@ -37,6 +39,56 @@ namespace EcoRAEEUAC.Controllers
                 .FirstOrDefaultAsync(x => x.Id == id);
             if (c == null) return NotFound();
             return View(c);
+        }
+
+        // GET /Campanas/Inscribirme/5  (un usuario logueado se registra como participante de la campaña)
+        public async Task<IActionResult> Inscribirme(int id)
+        {
+            var c = await _db.Campanas.AsNoTracking().FirstOrDefaultAsync(x => x.Id == id);
+            if (c == null) return NotFound();
+
+            var usuario = await _userManager.GetUserAsync(User);
+            if (usuario?.Email != null && await _db.Participantes.AnyAsync(p => p.CampanaId == id && p.Email == usuario.Email))
+            {
+                TempData["Mensaje"] = $"Ya estás inscrito en «{c.Nombre}».";
+                return RedirectToAction(nameof(Details), new { id });
+            }
+
+            return View(new InscripcionViewModel { CampanaId = id, CampanaNombre = c.Nombre });
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Inscribirme(InscripcionViewModel modelo)
+        {
+            var c = await _db.Campanas.AsNoTracking().FirstOrDefaultAsync(x => x.Id == modelo.CampanaId);
+            if (c == null) return NotFound();
+            modelo.CampanaNombre = c.Nombre;
+
+            var usuario = await _userManager.GetUserAsync(User);
+            if (usuario == null) return Forbid();
+
+            if (await _db.Participantes.AnyAsync(p => p.CampanaId == modelo.CampanaId && p.Email == usuario.Email))
+            {
+                TempData["Mensaje"] = $"Ya estás inscrito en «{c.Nombre}».";
+                return RedirectToAction(nameof(Details), new { id = modelo.CampanaId });
+            }
+
+            if (!ModelState.IsValid) return View(modelo);
+
+            _db.Participantes.Add(new Participante
+            {
+                Nombre = string.IsNullOrWhiteSpace(usuario.NombreCompleto) ? usuario.Email! : usuario.NombreCompleto,
+                Tipo = modelo.Tipo,
+                Documento = modelo.Documento,
+                Email = usuario.Email,
+                Telefono = modelo.Telefono,
+                CampanaId = modelo.CampanaId,
+                FechaRegistro = DateTime.Now,
+            });
+            await _db.SaveChangesAsync();
+            TempData["Mensaje"] = $"Te inscribiste correctamente en «{c.Nombre}».";
+            return RedirectToAction(nameof(Details), new { id = modelo.CampanaId });
         }
 
         [Authorize(Roles = "Administrador")]
