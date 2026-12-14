@@ -12,23 +12,43 @@
 
     {"type":"objective","text":"Desarrollar un aplicativo web en **ASP.NET Core .NET 8** que administre y difunda las campañas de sensibilización sobre el manejo de **RAEE**.","times":[["1 min","Problema y objetivos"],["4 min","Arquitectura y módulos"],["4 min","Demostración y resultados"],["1 min","Conclusiones"]]},
 
-    {"type":"grid","kicker":"Módulos del sistema","title":"Cinco módulos cubren todo el ciclo de la campaña",
+    {"type":"grid","kicker":"Tecnologías utilizadas","title":"Un stack .NET 8 completo, de la vista a la base de datos",
      "cards":[
-       {"title":"Campañas ambientales","text":"Nombre, fecha, lugar, responsable; estado calculado (Planificada / En curso / Finalizada)."},
-       {"title":"Participantes","text":"Estudiantes, docentes y ciudadanos, vinculados a su campaña."},
-       {"title":"Material educativo","text":"Infografías, videos, PDF y noticias; con subida real de archivos."},
-       {"title":"Recolección RAEE","text":"Tipo de residuo, cantidad en Kg, lugar y fecha."},
-       {"title":"Reportes e indicadores","text":"Gráficos y exportación CSV para la Comisión de RSU."}
+       {"title":"ASP.NET Core .NET 8", "text":"Framework MVC: controladores, modelos y vistas Razor.", "cmd":"C# 12"},
+       {"title":"Entity Framework Core 8", "text":"ORM con el proveedor Pomelo para MySQL.", "cmd":"Pomelo 8.0.2"},
+       {"title":"MySQL 8", "text":"Persistencia relacional en un contenedor independiente.", "cmd":"mysql-raee"},
+       {"title":"Bootstrap 5 + Chart.js", "text":"Interfaz responsiva y gráficos interactivos en Reportes.", "cmd":"Chart.js 4.4.4"},
+       {"title":"Docker Compose", "text":"Dos servicios en red propia, con volúmenes persistentes.", "cmd":"Podman / Docker"},
+       {"title":"Zilla Slab + Inter", "text":"Tipografía propia para una identidad visual deliberada.", "cmd":"Google Fonts"}
      ]},
 
-    {"type":"flow","kicker":"Arquitectura del sistema","title":"MVC sobre contenedores, con datos y archivos persistentes","source":"docker-compose.yml · red-ecoraee",
-     "rows":[[{"title":"Vistas Razor + Bootstrap 5","text":"5 módulos · validación cliente y servidor"},{"title":"Controladores MVC","text":"ASP.NET Core .NET 8"},{"title":"Entity Framework Core","text":"Pomelo.EntityFrameworkCore.MySql"},{"title":"MySQL 8","text":"Contenedor mysql-raee"}],
-             {"nodes":[{"title":"Volumen mysql-raee-data","text":"Datos persistentes"},{"title":"Volumen uploads-raee-data","text":"Archivos subidos","hl":true}],"arrows":false}],
-     "callout":{"label":"Despliegue:","text":"Docker Compose, 2 servicios en una red propia → http://localhost:8095"}},
+    {"type":"grid","kicker":"Módulos del sistema","title":"Cinco módulos, cada uno con su propio CRUD y sus reglas",
+     "cards":[
+       {"title":"Campañas ambientales","text":"Alta, edición, detalle y baja. Estado calculado según la fecha."},
+       {"title":"Participantes","text":"Alta con validaciones. Búsqueda y filtro por tipo y campaña."},
+       {"title":"Material educativo","text":"Publicación con archivo real (PDF/PNG/JPG) o enlace externo."},
+       {"title":"Recolección RAEE","text":"Registro de Kg por tipo de residuo, con validación de cantidad."},
+       {"title":"Reportes","text":"4 gráficos, indicadores de impacto y exportación a CSV."}
+     ]},
 
-    {"type":"visual","kicker":"Modelo de datos","title":"Una campaña central, tres relaciones con reglas propias","source":"Tabla 3 · schema_bd.sql (MySQL 8)",
-     "table":{"headers":["Tabla","Relación con Campanas"],"align":["l","l"],"rows":[["Participantes","N a 1, obligatoria (no se borra la campaña si tiene)"],["Materiales","N a 1, opcional (ON DELETE SET NULL)"],["Recolecciones","N a 1, opcional (ON DELETE SET NULL)"]]},
-     "callout":{"label":"Integridad referencial:","text":"el esquema físico se generó con mysqldump desde la base en ejecución (schema_bd.sql)."}},
+    {"type":"flow","kicker":"Caso de uso principal","title":"Un actor único recorre los cinco módulos","source":"La Comisión de RSU es el único actor: el sistema no diferencia roles",
+     "rows":[
+       [{"title":"Comisión de RSU","text":"Actor único del sistema","hl":true}],
+       {"nodes":[{"title":"Registrar campaña"},{"title":"Registrar participantes"},{"title":"Publicar material"},{"title":"Registrar recolección RAEE"}],"arrows":false},
+       [{"title":"Consultar Reportes","text":"Indicadores de impacto calculados en vivo","hl":true}]
+     ],
+     "callout":{"label":"Alcance:","text":"las cuatro acciones centrales se registran en cualquier orden y alimentan el mismo panel de indicadores."}},
+
+    {"type":"flow","kicker":"Arquitectura en capas","title":"Presentación, aplicación, dominio y datos, bien separados","source":"Patrón MVC de ASP.NET Core sobre Entity Framework Core",
+     "rows":[[{"title":"Presentación","text":"Vistas Razor + Bootstrap 5"},{"title":"Aplicación","text":"Controladores MVC (.NET 8)"},{"title":"Dominio","text":"Modelos + reglas de negocio"},{"title":"Datos","text":"Entity Framework Core + Pomelo"},{"title":"Persistencia","text":"MySQL 8","hl":true}]],
+     "callout":{"label":"Despliegue:","text":"Docker Compose levanta la app y MySQL en una red propia, con volúmenes para datos y archivos subidos."}},
+
+    {"type":"flow","kicker":"Modelo de datos","title":"Campañas es la entidad central; todo cuelga de ella","source":"Tabla 3 · schema_bd.sql (MySQL 8)",
+     "rows":[
+       [{"title":"Campanas","text":"Nombre, fecha, lugar, responsable","hl":true}],
+       {"nodes":[{"title":"Participantes","text":"N a 1 · obligatoria"},{"title":"Materiales","text":"N a 1 · opcional"},{"title":"Recolecciones","text":"N a 1 · opcional"}],"arrows":false}
+     ],
+     "callout":{"label":"Integridad referencial:","text":"sin participantes se puede borrar la campaña; con participantes, no (ON DELETE RESTRICT)."}},
 
     {"type":"case","kicker":"Demostración","title":"Una campaña real registrada de principio a fin",
      "chips":[{"text":"Jornada Navideña EcoRAEE 2026","tag":"Campaña","color":"cyan"},{"text":"Plaza de Armas - Cusco","tag":"Lugar","color":"mag"}],

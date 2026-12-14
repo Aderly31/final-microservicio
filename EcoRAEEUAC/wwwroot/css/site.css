@@ -105,6 +105,9 @@ input:focus-visible, select:focus-visible, textarea:focus-visible {
   padding-bottom: 2px;
 }
 .hero-cta:hover { color: var(--barro-oscuro); border-color: var(--barro-oscuro); }
+.hero-cta-row { display: flex; flex-wrap: wrap; gap: .5rem 2rem; align-items: baseline; }
+.hero-cta-secundaria { color: var(--institucional); border-bottom-color: var(--institucional); }
+.hero-cta-secundaria:hover { color: var(--institucional-claro); border-color: var(--institucional-claro); }
 
 /* ---------- Fila de indicadores: columnas con regla superior, sin relleno de color ---------- */
 .stat-row { display: flex; flex-wrap: wrap; gap: 0; border-top: 1px solid var(--piedra); border-bottom: 1px solid var(--piedra); }
