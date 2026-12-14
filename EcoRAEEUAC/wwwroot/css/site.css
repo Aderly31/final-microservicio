@@ -235,3 +235,9 @@ input:focus-visible, select:focus-visible, textarea:focus-visible {
 .alert-success { background: #e4ece3; border-color: var(--andino); color: #163227; }
 .alert-danger { background: #f3e2db; border-color: var(--barro); color: #5a1f0c; }
 .alert-light { background: var(--papel-alto); border-color: var(--piedra); }
+
+/* Oculta el resumen/mensaje de validación cuando no hay errores (lo muestra jQuery Unobtrusive al fallar). */
+.validation-summary-valid,
+.field-validation-valid {
+  display: none;
+}

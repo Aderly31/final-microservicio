@@ -44,11 +44,16 @@ datos: `docker compose down -v`.
 
 ## Acceso al sistema
 
-El sistema tiene dos roles. El **Administrador** gestiona todos los módulos (crear, editar y
-eliminar en Campañas, Participantes, Material educativo, Recolección RAEE y Reportes). El
-**Usuario** solo entra al módulo de Campañas: puede ver la lista y el detalle de cada campaña, y
-usar el botón **«Inscribirme»** para registrarse a sí mismo como participante. Cuentas de prueba ya
-sembradas:
+El módulo **Campañas** (lista y detalle) es público: cualquier visitante lo puede ver sin iniciar
+sesión, ya que ese es justamente el fin de difusión del proyecto. Para inscribirse como
+participante, o para administrar el sistema, sí se requiere una cuenta:
+
+- **Administrador** — control total de los cinco módulos (crear, editar y eliminar en Campañas,
+  Participantes, Material educativo, Recolección RAEE y Reportes).
+- **Usuario** — además de ver las campañas, puede usar el botón **«Inscribirme»** en el detalle de
+  una campaña para registrarse a sí mismo como participante. No accede a los demás módulos.
+
+Cuentas de prueba ya sembradas:
 
 | Rol | Correo | Contraseña |
 |---|---|---|
@@ -74,10 +79,10 @@ capturas/             Evidencias del sistema en funcionamiento
 
 ## Verificación
 
-El sistema cuenta con una suite de pruebas automatizadas (57 casos) que valida el CRUD de los cinco
-módulos, la subida de archivos, las reglas de negocio, el control de acceso por rol
-(Administrador / Usuario) y la autoinscripción del Usuario como participante. Todos los casos
-superados.
+El sistema cuenta con una suite de pruebas automatizadas (60 casos) que valida el CRUD de los cinco
+módulos, la subida de archivos, las reglas de negocio, el acceso público a Campañas, el control de
+acceso por rol (Administrador / Usuario) y la autoinscripción del Usuario como participante. Todos
+los casos superados.
 
 ## Autor
 

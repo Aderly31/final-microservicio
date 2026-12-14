@@ -14,7 +14,8 @@ namespace EcoRAEEUAC.Controllers
         private readonly UserManager<ApplicationUser> _userManager;
         public CampanasController(AppDbContext db, UserManager<ApplicationUser> userManager) { _db = db; _userManager = userManager; }
 
-        // GET /Campanas  (búsqueda opcional por nombre o lugar)
+        // GET /Campanas  (búsqueda opcional por nombre o lugar) — pública: cualquiera puede ver las campañas.
+        [AllowAnonymous]
         public async Task<IActionResult> Index(string? buscar)
         {
             var q = _db.Campanas.AsNoTracking()
@@ -29,6 +30,8 @@ namespace EcoRAEEUAC.Controllers
             return View(await q.OrderByDescending(c => c.Fecha).ToListAsync());
         }
 
+        // Pública: cualquiera puede ver el detalle de una campaña.
+        [AllowAnonymous]
         public async Task<IActionResult> Details(int id)
         {
             var c = await _db.Campanas.AsNoTracking()
