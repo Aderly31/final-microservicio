@@ -1,11 +1,13 @@
 using EcoRAEEUAC.Data;
 using EcoRAEEUAC.Models;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 
 namespace EcoRAEEUAC.Controllers
 {
+    [Authorize]
     public class MaterialEducativoController : Controller
     {
         private readonly AppDbContext _db;
@@ -24,6 +26,7 @@ namespace EcoRAEEUAC.Controllers
             return View(await q.OrderByDescending(m => m.FechaPublicacion).ToListAsync());
         }
 
+        [Authorize(Roles = "Administrador")]
         public async Task<IActionResult> Create()
         {
             await CargarCampanas();
@@ -31,6 +34,7 @@ namespace EcoRAEEUAC.Controllers
         }
 
         [HttpPost]
+        [Authorize(Roles = "Administrador")]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create(MaterialEducativo modelo, IFormFile? archivo)
         {
@@ -52,6 +56,7 @@ namespace EcoRAEEUAC.Controllers
             return RedirectToAction(nameof(Index));
         }
 
+        [Authorize(Roles = "Administrador")]
         public async Task<IActionResult> Edit(int id)
         {
             var m = await _db.Materiales.FindAsync(id);
@@ -61,6 +66,7 @@ namespace EcoRAEEUAC.Controllers
         }
 
         [HttpPost]
+        [Authorize(Roles = "Administrador")]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Edit(int id, MaterialEducativo modelo, IFormFile? archivo)
         {
@@ -90,6 +96,7 @@ namespace EcoRAEEUAC.Controllers
             return RedirectToAction(nameof(Index));
         }
 
+        [Authorize(Roles = "Administrador")]
         public async Task<IActionResult> Delete(int id)
         {
             var m = await _db.Materiales.AsNoTracking().Include(x => x.Campana).FirstOrDefaultAsync(x => x.Id == id);
@@ -98,6 +105,7 @@ namespace EcoRAEEUAC.Controllers
         }
 
         [HttpPost, ActionName("Delete")]
+        [Authorize(Roles = "Administrador")]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteConfirmed(int id)
         {

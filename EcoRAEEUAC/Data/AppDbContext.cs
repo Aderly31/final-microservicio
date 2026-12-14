@@ -1,9 +1,10 @@
 using EcoRAEEUAC.Models;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 
 namespace EcoRAEEUAC.Data
 {
-    public class AppDbContext : DbContext
+    public class AppDbContext : IdentityDbContext<ApplicationUser>
     {
         public AppDbContext(DbContextOptions<AppDbContext> options) : base(options) { }
 
@@ -14,6 +15,8 @@ namespace EcoRAEEUAC.Data
 
         protected override void OnModelCreating(ModelBuilder b)
         {
+            base.OnModelCreating(b);
+
             b.Entity<CampanaAmbiental>(e =>
             {
                 e.ToTable("Campanas");

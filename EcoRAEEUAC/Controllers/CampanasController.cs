@@ -1,10 +1,12 @@
 using EcoRAEEUAC.Data;
 using EcoRAEEUAC.Models;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
 namespace EcoRAEEUAC.Controllers
 {
+    [Authorize]
     public class CampanasController : Controller
     {
         private readonly AppDbContext _db;
@@ -37,9 +39,11 @@ namespace EcoRAEEUAC.Controllers
             return View(c);
         }
 
+        [Authorize(Roles = "Administrador")]
         public IActionResult Create() => View(new CampanaAmbiental { Fecha = DateTime.Today });
 
         [HttpPost]
+        [Authorize(Roles = "Administrador")]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create(CampanaAmbiental modelo)
         {
@@ -50,6 +54,7 @@ namespace EcoRAEEUAC.Controllers
             return RedirectToAction(nameof(Index));
         }
 
+        [Authorize(Roles = "Administrador")]
         public async Task<IActionResult> Edit(int id)
         {
             var c = await _db.Campanas.FindAsync(id);
@@ -58,6 +63,7 @@ namespace EcoRAEEUAC.Controllers
         }
 
         [HttpPost]
+        [Authorize(Roles = "Administrador")]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Edit(int id, CampanaAmbiental modelo)
         {
@@ -73,6 +79,7 @@ namespace EcoRAEEUAC.Controllers
             return RedirectToAction(nameof(Index));
         }
 
+        [Authorize(Roles = "Administrador")]
         public async Task<IActionResult> Delete(int id)
         {
             var c = await _db.Campanas.AsNoTracking()
@@ -84,6 +91,7 @@ namespace EcoRAEEUAC.Controllers
         }
 
         [HttpPost, ActionName("Delete")]
+        [Authorize(Roles = "Administrador")]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteConfirmed(int id)
         {

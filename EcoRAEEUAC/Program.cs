@@ -1,4 +1,6 @@
 using EcoRAEEUAC.Data;
+using EcoRAEEUAC.Models;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -11,9 +13,21 @@ var cs = builder.Configuration.GetConnectionString("Default")
 builder.Services.AddDbContext<AppDbContext>(o => o.UseMySql(cs, new MySqlServerVersion(new Version(8, 0, 0))));
 builder.Services.AddControllersWithViews();
 
+builder.Services.AddIdentity<ApplicationUser, IdentityRole>()
+    .AddEntityFrameworkStores<AppDbContext>()
+    .AddDefaultTokenProviders();
+
+builder.Services.ConfigureApplicationCookie(o =>
+{
+    o.LoginPath = "/Cuenta/Login";
+    o.AccessDeniedPath = "/Cuenta/AccesoDenegado";
+    o.ExpireTimeSpan = TimeSpan.FromHours(8);
+    o.SlidingExpiration = true;
+});
+
 var app = builder.Build();
 
-// Crea el esquema y siembra datos de ejemplo, reintentando hasta que MySQL esté listo.
+// Crea el esquema, siembra datos de ejemplo y los roles/usuarios, reintentando hasta que MySQL esté listo.
 using (var scope = app.Services.CreateScope())
 {
     var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
@@ -24,6 +38,7 @@ using (var scope = app.Services.CreateScope())
         {
             DbInicializador.Inicializar(db);
             DbInicializador.Sembrar(db);
+            DbInicializador.SembrarUsuariosAsync(scope.ServiceProvider).GetAwaiter().GetResult();
             log.LogInformation("Conexión con MySQL establecida (intento {n}).", intento);
             break;
         }
@@ -42,6 +57,7 @@ if (!app.Environment.IsDevelopment())
 
 app.UseStaticFiles();
 app.UseRouting();
+app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapControllerRoute(

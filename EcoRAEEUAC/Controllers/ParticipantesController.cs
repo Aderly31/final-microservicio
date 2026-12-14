@@ -1,11 +1,13 @@
 using EcoRAEEUAC.Data;
 using EcoRAEEUAC.Models;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 
 namespace EcoRAEEUAC.Controllers
 {
+    [Authorize]
     public class ParticipantesController : Controller
     {
         private readonly AppDbContext _db;
@@ -24,6 +26,7 @@ namespace EcoRAEEUAC.Controllers
             return View(await q.OrderByDescending(p => p.FechaRegistro).ToListAsync());
         }
 
+        [Authorize(Roles = "Administrador")]
         public async Task<IActionResult> Create()
         {
             await CargarCampanas();
@@ -31,6 +34,7 @@ namespace EcoRAEEUAC.Controllers
         }
 
         [HttpPost]
+        [Authorize(Roles = "Administrador")]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create(Participante modelo)
         {
@@ -43,6 +47,7 @@ namespace EcoRAEEUAC.Controllers
             return RedirectToAction(nameof(Index));
         }
 
+        [Authorize(Roles = "Administrador")]
         public async Task<IActionResult> Edit(int id)
         {
             var p = await _db.Participantes.FindAsync(id);
@@ -52,6 +57,7 @@ namespace EcoRAEEUAC.Controllers
         }
 
         [HttpPost]
+        [Authorize(Roles = "Administrador")]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Edit(int id, Participante modelo)
         {
@@ -68,6 +74,7 @@ namespace EcoRAEEUAC.Controllers
             return RedirectToAction(nameof(Index));
         }
 
+        [Authorize(Roles = "Administrador")]
         public async Task<IActionResult> Delete(int id)
         {
             var p = await _db.Participantes.AsNoTracking().Include(x => x.Campana).FirstOrDefaultAsync(x => x.Id == id);
@@ -76,6 +83,7 @@ namespace EcoRAEEUAC.Controllers
         }
 
         [HttpPost, ActionName("Delete")]
+        [Authorize(Roles = "Administrador")]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteConfirmed(int id)
         {

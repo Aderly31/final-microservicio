@@ -1,13 +1,43 @@
 using EcoRAEEUAC.Models;
+using Microsoft.AspNetCore.Identity;
 
 namespace EcoRAEEUAC.Data
 {
     // Crea el esquema (si no existe) y siembra datos de ejemplo, sin perder datos ya registrados.
     public static class DbInicializador
     {
+        public const string RolAdministrador = "Administrador";
+        public const string RolUsuario = "Usuario";
+
         public static void Inicializar(AppDbContext db)
         {
             db.Database.EnsureCreated();
+        }
+
+        // Crea los roles Administrador/Usuario y dos cuentas de prueba (una por rol), si no existen aún.
+        public static async Task SembrarUsuariosAsync(IServiceProvider servicios)
+        {
+            var roleManager = servicios.GetRequiredService<RoleManager<IdentityRole>>();
+            var userManager = servicios.GetRequiredService<UserManager<ApplicationUser>>();
+
+            foreach (var rol in new[] { RolAdministrador, RolUsuario })
+            {
+                if (!await roleManager.RoleExistsAsync(rol))
+                    await roleManager.CreateAsync(new IdentityRole(rol));
+            }
+
+            await CrearUsuarioSiNoExiste(userManager, "admin@ecoraee.uac", "Admin@2026", "Administrador EcoRAEE", RolAdministrador);
+            await CrearUsuarioSiNoExiste(userManager, "usuario@ecoraee.uac", "Usuario@2026", "Usuario EcoRAEE", RolUsuario);
+        }
+
+        private static async Task CrearUsuarioSiNoExiste(UserManager<ApplicationUser> userManager, string email, string password, string nombreCompleto, string rol)
+        {
+            if (await userManager.FindByEmailAsync(email) != null) return;
+
+            var usuario = new ApplicationUser { UserName = email, Email = email, NombreCompleto = nombreCompleto, EmailConfirmed = true };
+            var resultado = await userManager.CreateAsync(usuario, password);
+            if (resultado.Succeeded)
+                await userManager.AddToRoleAsync(usuario, rol);
         }
 
         public static void Sembrar(AppDbContext db)

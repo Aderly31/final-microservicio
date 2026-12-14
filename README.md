@@ -42,6 +42,17 @@ También se incluye un panel de control:
 Para apagar el sistema conservando los datos: `docker compose down`. Para apagarlo y borrar los
 datos: `docker compose down -v`.
 
+## Acceso al sistema
+
+El sistema tiene dos roles. El **Administrador** gestiona todo el contenido (crear, editar y
+eliminar); el **Usuario** solo puede consultar los módulos y los reportes. Cuentas de prueba ya
+sembradas:
+
+| Rol | Correo | Contraseña |
+|---|---|---|
+| Administrador | `admin@ecoraee.uac` | `Admin@2026` |
+| Usuario (solo lectura) | `usuario@ecoraee.uac` | `Usuario@2026` |
+
 ## Estructura del repositorio
 
 ```
@@ -61,9 +72,11 @@ capturas/             Evidencias del sistema en funcionamiento
 
 ## Verificación
 
-El sistema cuenta con una suite de pruebas automatizadas (38 casos) que valida el CRUD de los cinco
-módulos, la subida de archivos y las reglas de negocio. Todos los casos superados.
+El sistema cuenta con una suite de pruebas automatizadas (48 casos) que valida el CRUD de los cinco
+módulos, la subida de archivos, las reglas de negocio y el control de acceso por rol
+(Administrador / Usuario). Todos los casos superados.
 
 ## Autor
 
-Huillca Monterola Aderly Aldair — Ingeniería de Sistemas, Universidad Andina del Cusco.
+Huillca Monterola Aderly Aldair, Suárez Condori Juan Gabriel — Ingeniería de Sistemas, Universidad
+Andina del Cusco.

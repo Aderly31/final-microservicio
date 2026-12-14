@@ -33,6 +33,28 @@
                         <li class="nav-item"><a class="nav-link" asp-controller="Recoleccion" asp-action="Index"><i class="bi bi-trash3 me-1"></i>Recolección RAEE</a></li>
                         <li class="nav-item"><a class="nav-link" asp-controller="Reportes" asp-action="Index"><i class="bi bi-bar-chart-line me-1"></i>Reportes</a></li>
                     </ul>
+                    <ul class="navbar-nav ms-lg-3 align-items-lg-center">
+                        @if (User.Identity?.IsAuthenticated == true)
+                        {
+                            <li class="nav-item">
+                                <span class="nav-link disabled">
+                                    <i class="bi bi-person-circle me-1"></i>@User.Identity!.Name
+                                    <span class="badge badge-tag ms-1">@(User.IsInRole("Administrador") ? "Administrador" : "Usuario")</span>
+                                </span>
+                            </li>
+                            <li class="nav-item">
+                                <form asp-controller="Cuenta" asp-action="Logout" method="post" class="d-inline">
+                                    <button type="submit" class="btn btn-sm btn-outline-light"><i class="bi bi-box-arrow-right"></i> Salir</button>
+                                </form>
+                            </li>
+                        }
+                        else
+                        {
+                            <li class="nav-item">
+                                <a class="btn btn-sm btn-outline-light" asp-controller="Cuenta" asp-action="Login"><i class="bi bi-box-arrow-in-right"></i> Iniciar sesión</a>
+                            </li>
+                        }
+                    </ul>
                 </div>
             </div>
         </nav>
