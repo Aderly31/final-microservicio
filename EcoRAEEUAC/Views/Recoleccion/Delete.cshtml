@@ -1,0 +1,13 @@
+@model RecoleccionRaee
+@{ ViewData["Title"] = "Eliminar recolección"; }
+
+<h2 class="section-title text-danger"><i class="bi bi-exclamation-triangle"></i> Eliminar recolección</h2>
+
+<div class="card form-card p-4" style="max-width:600px;">
+    <p>¿Está seguro de eliminar el registro de <strong>@Model.CantidadKg.ToString("0.##") Kg</strong> de «@Model.TipoResiduo» del @Model.Fecha.ToString("dd/MM/yyyy")?</p>
+    <form asp-action="Delete" method="post">
+        <input type="hidden" asp-for="Id" />
+        <button type="submit" class="btn btn-danger"><i class="bi bi-trash"></i> Sí, eliminar</button>
+        <a asp-action="Index" class="btn btn-outline-secondary">Cancelar</a>
+    </form>
+</div>

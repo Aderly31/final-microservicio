@@ -1,0 +1,13 @@
+@model MaterialEducativo
+@{ ViewData["Title"] = "Eliminar material"; }
+
+<h2 class="section-title text-danger"><i class="bi bi-exclamation-triangle"></i> Eliminar material educativo</h2>
+
+<div class="card form-card p-4" style="max-width:600px;">
+    <p>¿Está seguro de eliminar <strong>«@Model.Titulo»</strong> (@Model.Tipo)?</p>
+    <form asp-action="Delete" method="post">
+        <input type="hidden" asp-for="Id" />
+        <button type="submit" class="btn btn-danger"><i class="bi bi-trash"></i> Sí, eliminar</button>
+        <a asp-action="Index" class="btn btn-outline-secondary">Cancelar</a>
+    </form>
+</div>

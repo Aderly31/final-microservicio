@@ -1,0 +1,123 @@
+@model ReporteViewModel
+@{
+    ViewData["Title"] = "Reportes e indicadores";
+    var labelsTipo = Model.RaeePorTipo.Select(x => x.Tipo).ToArray();
+    var dataTipo = Model.RaeePorTipo.Select(x => x.CantidadKg).ToArray();
+    var labelsCampana = Model.RaeePorCampana.Select(x => x.Campana).ToArray();
+    var dataCampana = Model.RaeePorCampana.Select(x => x.CantidadKg).ToArray();
+    var labelsMaterial = Model.MaterialesPorTipo.Select(x => x.Tipo).ToArray();
+    var dataMaterial = Model.MaterialesPorTipo.Select(x => x.Cantidad).ToArray();
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="section-title mb-0"><i class="bi bi-bar-chart-line"></i> Reportes e indicadores de impacto</h2>
+    <a asp-action="ExportarRaeeCsv" class="btn btn-outline-success"><i class="bi bi-file-earmark-spreadsheet"></i> Exportar RAEE (CSV)</a>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-3 col-6">
+        <div class="card stat-card bg-eco-verde p-3">
+            <div class="stat-num">@Model.TotalCampanas</div>
+            <div class="stat-label">Campañas (@Model.CampanasPlanificadas planificadas, @Model.CampanasEnCurso en curso, @Model.CampanasFinalizadas finalizadas)</div>
+        </div>
+    </div>
+    <div class="col-md-3 col-6">
+        <div class="card stat-card bg-eco-azul p-3">
+            <div class="stat-num">@Model.TotalParticipantes</div>
+            <div class="stat-label">Participantes (@Model.TotalEstudiantes est. / @Model.TotalDocentes doc. / @Model.TotalCiudadanos ciud.)</div>
+        </div>
+    </div>
+    <div class="col-md-3 col-6">
+        <div class="card stat-card bg-eco-ambar p-3">
+            <div class="stat-num">@Model.TotalRaeeKg.ToString("0.##")</div>
+            <div class="stat-label">Kg de RAEE recolectados en total</div>
+        </div>
+    </div>
+    <div class="col-md-3 col-6">
+        <div class="card stat-card bg-eco-morado p-3">
+            <div class="stat-num">@Model.KgPorParticipante.ToString("0.##")</div>
+            <div class="stat-label">Kg de RAEE por participante (indicador de impacto)</div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-6">
+        <div class="card form-card p-3 h-100">
+            <h5>RAEE recolectado por tipo de residuo (Kg)</h5>
+            <canvas id="chartTipo" height="220"></canvas>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card form-card p-3 h-100">
+            <h5>RAEE recolectado por campaña (Kg)</h5>
+            <canvas id="chartCampana" height="220"></canvas>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card form-card p-3 h-100">
+            <h5>Material educativo publicado por tipo</h5>
+            <canvas id="chartMaterial" height="220"></canvas>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card form-card p-3 h-100">
+            <h5>Participantes por tipo</h5>
+            <canvas id="chartParticipantes" height="220"></canvas>
+        </div>
+    </div>
+</div>
+
+<div class="card form-card p-3 mb-4">
+    <h5><i class="bi bi-people"></i> Participantes por campaña (promedio: @Model.ParticipantesPorCampana por campaña)</h5>
+    <div class="table-responsive">
+        <table class="table table-sm table-hover align-middle mb-0">
+            <thead><tr><th>Campaña</th><th class="text-center">Estudiantes</th><th class="text-center">Docentes</th><th class="text-center">Ciudadanos</th><th class="text-center">Total</th></tr></thead>
+            <tbody>
+            @foreach (var c in Model.ParticipantesPorCampanaDetalle)
+            {
+                <tr><td>@c.Campana</td><td class="text-center">@c.Estudiantes</td><td class="text-center">@c.Docentes</td><td class="text-center">@c.Ciudadanos</td><td class="text-center fw-bold">@c.Total</td></tr>
+            }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div class="alert alert-light border">
+    <h6 class="fw-bold mb-2"><i class="bi bi-graph-up-arrow"></i> Indicadores de impacto social para la Comisión de RSU</h6>
+    <ul class="mb-0">
+        <li>Se recolectaron <strong>@Model.TotalRaeeKg.ToString("0.##") Kg</strong> de RAEE en <strong>@Model.TotalCampanas</strong> campaña(s).</li>
+        <li>Participaron <strong>@Model.TotalParticipantes</strong> personas (@Model.TotalEstudiantes estudiantes, @Model.TotalDocentes docentes y @Model.TotalCiudadanos ciudadanos beneficiarios).</li>
+        <li>En promedio cada campaña logró <strong>@Model.ParticipantesPorCampana</strong> participantes y cada participante contribuyó con <strong>@Model.KgPorParticipante.ToString("0.##") Kg</strong> de RAEE.</li>
+        <li>Se publicaron <strong>@Model.TotalMateriales</strong> piezas de material educativo digital para la sensibilización ambiental.</li>
+    </ul>
+</div>
+
+@section Scripts {
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+<script>
+const paleta = ['#15703d','#22a85c','#0f5f66','#d99a2b','#7a4fb0','#c0392b','#2c3e50'];
+new Chart(document.getElementById('chartTipo'), {
+  type: 'bar',
+  data: { labels: @Html.Raw(System.Text.Json.JsonSerializer.Serialize(labelsTipo)),
+    datasets: [{ label: 'Kg recolectados', data: @Html.Raw(System.Text.Json.JsonSerializer.Serialize(dataTipo)), backgroundColor: paleta }] },
+  options: { plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true } } }
+});
+new Chart(document.getElementById('chartCampana'), {
+  type: 'bar',
+  data: { labels: @Html.Raw(System.Text.Json.JsonSerializer.Serialize(labelsCampana)),
+    datasets: [{ label: 'Kg recolectados', data: @Html.Raw(System.Text.Json.JsonSerializer.Serialize(dataCampana)), backgroundColor: '#1a8a4b' }] },
+  options: { indexAxis: 'y', plugins: { legend: { display: false } }, scales: { x: { beginAtZero: true } } }
+});
+new Chart(document.getElementById('chartMaterial'), {
+  type: 'doughnut',
+  data: { labels: @Html.Raw(System.Text.Json.JsonSerializer.Serialize(labelsMaterial)),
+    datasets: [{ data: @Html.Raw(System.Text.Json.JsonSerializer.Serialize(dataMaterial)), backgroundColor: paleta }] }
+});
+new Chart(document.getElementById('chartParticipantes'), {
+  type: 'doughnut',
+  data: { labels: ['Estudiantes','Docentes','Ciudadanos'],
+    datasets: [{ data: [@Model.TotalEstudiantes, @Model.TotalDocentes, @Model.TotalCiudadanos], backgroundColor: ['#15703d','#0f5f66','#d99a2b'] }] }
+});
+</script>
+}

@@ -1,0 +1,53 @@
+@model List<MaterialEducativo>
+@{ ViewData["Title"] = "Material educativo"; }
+@{
+    var tiposMaterial = new SelectList(new[] { "Infografía", "Video", "Documento PDF", "Noticia" });
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="section-title mb-0"><i class="bi bi-journal-richtext"></i> Material educativo</h2>
+    <a asp-action="Create" class="btn btn-eco"><i class="bi bi-plus-circle"></i> Publicar material</a>
+</div>
+
+<form method="get" class="row g-2 mb-3">
+    <div class="col-md-4">
+        <select name="tipo" class="form-select" asp-items="tiposMaterial">
+            <option value="">-- Todos los tipos --</option>
+        </select>
+    </div>
+    <div class="col-auto">
+        <button class="btn btn-outline-secondary"><i class="bi bi-filter"></i> Filtrar</button>
+    </div>
+</form>
+
+<div class="row g-3">
+@foreach (var m in Model)
+{
+    <div class="col-md-6 col-lg-4">
+        <div class="card card-modulo p-3">
+            <div class="d-flex justify-content-between align-items-start mb-2">
+                <span class="badge bg-info text-dark">@m.Tipo</span>
+                <small class="text-muted">@m.FechaPublicacion.ToString("dd/MM/yyyy")</small>
+            </div>
+            <h5>@m.Titulo</h5>
+            <p class="text-muted small flex-grow-1">@m.Descripcion</p>
+            @if (m.Campana != null)
+            {
+                <p class="small mb-2"><i class="bi bi-flag"></i> @m.Campana.Nombre</p>
+            }
+            @if (!string.IsNullOrWhiteSpace(m.UrlRecurso))
+            {
+                <a href="@m.UrlRecurso" target="_blank" class="btn btn-sm btn-outline-success mb-2"><i class="bi bi-box-arrow-up-right"></i> Ver recurso</a>
+            }
+            <div class="mt-auto d-flex gap-2">
+                <a asp-action="Edit" asp-route-id="@m.Id" class="btn btn-sm btn-outline-primary"><i class="bi bi-pencil"></i></a>
+                <a asp-action="Delete" asp-route-id="@m.Id" class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></a>
+            </div>
+        </div>
+    </div>
+}
+@if (!Model.Any())
+{
+    <div class="col-12"><p class="text-center text-muted py-4">No hay material educativo publicado con ese filtro.</p></div>
+}
+</div>

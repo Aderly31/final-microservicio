@@ -1,0 +1,45 @@
+# EcoRAEE UAC - Docker Compose: aplicativo web ASP.NET Core .NET 8 + MySQL 8
+name: ecoraee
+
+services:
+  mysql-raee:
+    image: docker.io/library/mysql:8.0
+    container_name: ecoraee-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: raee123
+      MYSQL_DATABASE: ecoraee_db
+    volumes:
+      - mysql-raee-data:/var/lib/mysql       # los datos sobreviven al reiniciar
+    networks:
+      - red-ecoraee
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-praee123"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    ports:
+      - "3308:3306"                          # opcional: para conectar desde el equipo (p. ej. con un cliente MySQL)
+
+  ecoraee-web:
+    build: ./EcoRAEEUAC
+    image: ecoraee-uac:v1
+    container_name: ecoraee-web
+    environment:
+      ConnectionStrings__Default: "Server=mysql-raee;Port=3306;Database=ecoraee_db;User=root;Password=raee123"
+    volumes:
+      - uploads-raee-data:/app/wwwroot/uploads   # el material subido persiste aunque se recree el contenedor
+    ports:
+      - "8095:8080"
+    depends_on:
+      - mysql-raee
+    networks:
+      - red-ecoraee
+    restart: on-failure
+
+networks:
+  red-ecoraee:
+    driver: bridge
+
+volumes:
+  mysql-raee-data:
+  uploads-raee-data:

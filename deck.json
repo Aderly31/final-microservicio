@@ -1,0 +1,66 @@
+{
+  "title": "EcoRAEE UAC",
+  "course": "Arquitectura Orientada a Servicios · Responsabilidad Social · Unidad 03",
+  "group": "Informe Final y Sustentación",
+  "slides": [
+    {"type":"cover","kicker":"Responsabilidad Social Universitaria · Unidad 03","title":"EcoRAEE UAC","subtitle":"Aplicativo web para la gestión y sensibilización del manejo de RAEE en la Universidad Andina del Cusco","teacher":"Monzón Condori, Luis Alvaro","members":["Huillca Monterola Aderly Aldair"],"institution":"Universidad Andina del Cusco · Ingeniería de Sistemas · Cusco, Perú"},
+
+    {"type":"visual","kicker":"Planteamiento del problema","title":"Las campañas de RAEE se gestionaban de forma dispersa","source":"Fuente: Responsabilidad Social – Descripción – Unidad 03",
+     "stats":[{"value":"0","label":"repositorio institucional de evidencias antes del sistema"},{"value":"5","label":"módulos funcionales requeridos por la guía","hl":true},{"value":"D.S. 001-2012","label":"Reglamento Nacional de Gestión de RAEE (MINAM)"}],
+     "panel":{"label":"El problema operativo","text":"Los registros de participantes y de RAEE recolectado quedaban en listas sueltas, sin indicadores para la Comisión de RSU."},
+     "cards":[{"title":"Sin trazabilidad","text":"No existía un historial por campaña ni por participante."},{"title":"Sin indicadores","text":"No se podía medir Kg recolectados ni impacto por participante."}]},
+
+    {"type":"objective","text":"Desarrollar un aplicativo web en **ASP.NET Core .NET 8** que administre y difunda las campañas de sensibilización sobre el manejo de **RAEE**.","times":[["1 min","Problema y objetivos"],["4 min","Arquitectura y módulos"],["4 min","Demostración y resultados"],["1 min","Conclusiones"]]},
+
+    {"type":"grid","kicker":"Módulos del sistema","title":"Cinco módulos cubren todo el ciclo de la campaña",
+     "cards":[
+       {"title":"Campañas ambientales","text":"Nombre, fecha, lugar, responsable; estado calculado (Planificada / En curso / Finalizada)."},
+       {"title":"Participantes","text":"Estudiantes, docentes y ciudadanos, vinculados a su campaña."},
+       {"title":"Material educativo","text":"Infografías, videos, PDF y noticias; con subida real de archivos."},
+       {"title":"Recolección RAEE","text":"Tipo de residuo, cantidad en Kg, lugar y fecha."},
+       {"title":"Reportes e indicadores","text":"Gráficos y exportación CSV para la Comisión de RSU."}
+     ]},
+
+    {"type":"flow","kicker":"Arquitectura del sistema","title":"MVC sobre contenedores, con datos y archivos persistentes","source":"docker-compose.yml · red-ecoraee",
+     "rows":[[{"title":"Vistas Razor + Bootstrap 5","text":"5 módulos · validación cliente y servidor"},{"title":"Controladores MVC","text":"ASP.NET Core .NET 8"},{"title":"Entity Framework Core","text":"Pomelo.EntityFrameworkCore.MySql"},{"title":"MySQL 8","text":"Contenedor mysql-raee"}],
+             {"nodes":[{"title":"Volumen mysql-raee-data","text":"Datos persistentes"},{"title":"Volumen uploads-raee-data","text":"Archivos subidos","hl":true}],"arrows":false}],
+     "callout":{"label":"Despliegue:","text":"Docker Compose, 2 servicios en una red propia → http://localhost:8095"}},
+
+    {"type":"visual","kicker":"Modelo de datos","title":"Una campaña central, tres relaciones con reglas propias","source":"Tabla 3 · schema_bd.sql (MySQL 8)",
+     "table":{"headers":["Tabla","Relación con Campanas"],"align":["l","l"],"rows":[["Participantes","N a 1, obligatoria (no se borra la campaña si tiene)"],["Materiales","N a 1, opcional (ON DELETE SET NULL)"],["Recolecciones","N a 1, opcional (ON DELETE SET NULL)"]]},
+     "callout":{"label":"Integridad referencial:","text":"el esquema físico se generó con mysqldump desde la base en ejecución (schema_bd.sql)."}},
+
+    {"type":"case","kicker":"Demostración","title":"Una campaña real registrada de principio a fin",
+     "chips":[{"text":"Jornada Navideña EcoRAEE 2026","tag":"Campaña","color":"cyan"},{"text":"Plaza de Armas - Cusco","tag":"Lugar","color":"mag"}],
+     "cards":[["Participante","Fiorella Nayely Apaza Surco (Estudiante)"],["Material","Guía rápida: dónde entregar tus RAEE (PDF)"],["Recolección","14.3 Kg de celulares y accesorios"]],
+     "code":["GET /Campanas/Details/9", "{", "  \"campaña\": \"Jornada Navideña EcoRAEE 2026\",", "  \"participantes\": 1, \"recolecciones\": 1, \"materiales\": 1", "}"],
+     "source":"Figura: detalle de la campaña en el sistema en ejecución"},
+
+    {"type":"visual","kicker":"Resultados reales del sistema","title":"181 Kg de RAEE y 12 participantes registrados","source":"Panel de Reportes del sistema en ejecución",
+     "stats":[{"value":"5","label":"campañas (2 planificadas, 1 en curso, 2 finalizadas)"},{"value":"12","label":"participantes: 6 estudiantes, 3 docentes, 3 ciudadanos"},{"value":"181.05 Kg","label":"de RAEE recolectado en total","hl":true},{"value":"15.09 Kg","label":"de RAEE por participante (indicador de impacto)"}],
+     "image":"capturas/19_reportes_dashboard_1.png","imageAlt":"Panel de reportes de EcoRAEE UAC con gráficos de RAEE por tipo y por campaña"},
+
+    {"type":"chart","kicker":"Resultados reales del sistema","title":"Las laptops y televisores pesan más que los celulares","source":"Datos del panel de Reportes · Kg por tipo de residuo",
+     "chart":{"type":"bar","title":"RAEE recolectado por tipo (Kg)","labels":["Televisores","Computadoras","Celulares","Electrodom.","Cables","Otros","Pilas"],"series":[{"name":"Kg","values":[60.00,45.20,28.20,22.75,12.00,9.80,3.10]}]},
+     "panel":{"label":"Lectura","text":"Televisores y computadoras concentran el **58 %** del peso total recolectado (181.05 Kg)."}},
+
+    {"type":"table","kicker":"Verificación","title":"38 casos de prueba, 38 conformes",
+     "headers":["Módulo","Casos verificados"],
+     "rows":[["Campañas","Alta, edición, validación de nombre obligatorio, eliminación con/sin participantes"],["Participantes","Alta con campaña, validaciones de teléfono y nombre"],["Material educativo","Subida real de archivo PDF, validación sin archivo ni enlace"],["Recolección RAEE","Alta, validación de cantidad mayor que 0"],["Reportes","Cálculo de indicadores, exportación a CSV"]],
+     "callout":{"label":"Suite automatizada (Python + requests):","text":"simula el navegador real, con token antifalsificación incluido → **38 / 38** superados."}},
+
+    {"type":"cards","kicker":"Hallazgos durante la verificación","title":"Dos fallas detectadas y corregidas antes de entregar","numbered":true,
+     "cards":[{"title":"Gráficos no cargaban","text":"La URL del CDN de Chart.js apuntaba a una ruta inexistente; se corrigió a jsDelivr."},{"title":"Mensaje de validación en inglés","text":"El navegador mostraba su propio mensaje nativo antes que el mensaje en español del modelo; se desactivó la validación nativa del formulario."}],
+     "callout":{"label":"Lección:","text":"la verificación visual en navegador encontró fallas que las pruebas por consola no mostraban."}},
+
+    {"type":"conclusions","points":[["Sistema completo y funcional","Los 5 módulos solicitados, con base de datos operativa y 38/38 pruebas superadas."],["Impacto social medible","181.05 Kg de RAEE y 12 participantes, con indicadores calculados en vivo."],["Arquitectura reproducible","Docker Compose con volúmenes persistentes; se reconstruye con un solo comando."]],"question":"¿Qué otro indicador debería medir la Comisión de RSU en la próxima campaña?"},
+
+    {"type":"refs","items":[
+       "Ministerio del Ambiente del Perú. (2012). Decreto Supremo N.° 001-2012-MINAM: Reglamento Nacional para la Gestión y Manejo de los Residuos de Aparatos Eléctricos y Electrónicos.",
+       "Microsoft. (2024). ASP.NET Core documentation. https://learn.microsoft.com/aspnet/core",
+       "Pomelo Foundation. (2024). Pomelo.EntityFrameworkCore.MySql (Version 8.0.2) [Software]. https://github.com/PomeloFoundation/Pomelo.EntityFrameworkCore.MySql"
+     ]},
+
+    {"type":"closing","kicker":"EcoRAEE UAC","title":"¡Gracias!","subtitle":"¿Preguntas?","names":["Huillca Monterola Aderly Aldair"],"line":"Docente: Monzón Condori, Luis Alvaro · Arquitectura Orientada a Servicios 2026-2"}
+  ]
+}

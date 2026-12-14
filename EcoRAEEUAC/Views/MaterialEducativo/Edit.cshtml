@@ -1,0 +1,53 @@
+@model MaterialEducativo
+@{ ViewData["Title"] = "Editar material educativo"; }
+@{
+    var tiposMaterial = new SelectList(new[] { "Infografía", "Video", "Documento PDF", "Noticia" });
+}
+
+<h2 class="section-title"><i class="bi bi-pencil"></i> Editar material educativo</h2>
+
+<div class="card form-card p-4" style="max-width:720px;">
+<form asp-action="Edit" method="post" enctype="multipart/form-data">
+    <input type="hidden" asp-for="Id" />
+    <div asp-validation-summary="All" class="alert alert-danger" role="alert"></div>
+
+    <div class="mb-3">
+        <label asp-for="Titulo" class="form-label"></label>
+        <input asp-for="Titulo" class="form-control" />
+        <span asp-validation-for="Titulo" class="text-danger small"></span>
+    </div>
+    <div class="row">
+        <div class="col-md-6 mb-3">
+            <label asp-for="Tipo" class="form-label"></label>
+            <select asp-for="Tipo" class="form-select" asp-items="tiposMaterial"></select>
+        </div>
+        <div class="col-md-6 mb-3">
+            <label asp-for="CampanaId" class="form-label"></label>
+            <select asp-for="CampanaId" class="form-select" asp-items="ViewBag.Campanas">
+                <option value="">-- Sin campaña asociada --</option>
+            </select>
+        </div>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Descripcion" class="form-label"></label>
+        <textarea asp-for="Descripcion" class="form-control" rows="3"></textarea>
+    </div>
+    @if (!string.IsNullOrWhiteSpace(Model.UrlRecurso))
+    {
+        <p class="small">Recurso actual: <a href="@Model.UrlRecurso" target="_blank">@Model.UrlRecurso</a></p>
+    }
+    <div class="mb-2">
+        <label asp-for="UrlRecurso" class="form-label">Enlace al recurso</label>
+        <input asp-for="UrlRecurso" class="form-control" />
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Reemplazar archivo (opcional)</label>
+        <input type="file" name="archivo" class="form-control" accept=".pdf,.png,.jpg,.jpeg" />
+    </div>
+
+    <div class="d-flex gap-2">
+        <button type="submit" class="btn btn-eco"><i class="bi bi-save"></i> Guardar cambios</button>
+        <a asp-action="Index" class="btn btn-outline-secondary">Cancelar</a>
+    </div>
+</form>
+</div>

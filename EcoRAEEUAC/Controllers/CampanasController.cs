@@ -1,0 +1,110 @@
+using EcoRAEEUAC.Data;
+using EcoRAEEUAC.Models;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+
+namespace EcoRAEEUAC.Controllers
+{
+    public class CampanasController : Controller
+    {
+        private readonly AppDbContext _db;
+        public CampanasController(AppDbContext db) => _db = db;
+
+        // GET /Campanas  (búsqueda opcional por nombre o lugar)
+        public async Task<IActionResult> Index(string? buscar)
+        {
+            var q = _db.Campanas.AsNoTracking()
+                .Include(c => c.Participantes)
+                .Include(c => c.Recolecciones)
+                .AsSplitQuery()
+                .AsQueryable();
+            if (!string.IsNullOrWhiteSpace(buscar))
+                q = q.Where(c => c.Nombre.Contains(buscar) || c.Lugar.Contains(buscar) || c.Responsable.Contains(buscar));
+
+            ViewBag.Buscar = buscar;
+            return View(await q.OrderByDescending(c => c.Fecha).ToListAsync());
+        }
+
+        public async Task<IActionResult> Details(int id)
+        {
+            var c = await _db.Campanas.AsNoTracking()
+                .Include(x => x.Participantes)
+                .Include(x => x.Recolecciones)
+                .Include(x => x.Materiales)
+                .AsSplitQuery()
+                .FirstOrDefaultAsync(x => x.Id == id);
+            if (c == null) return NotFound();
+            return View(c);
+        }
+
+        public IActionResult Create() => View(new CampanaAmbiental { Fecha = DateTime.Today });
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Create(CampanaAmbiental modelo)
+        {
+            if (!ModelState.IsValid) return View(modelo);
+            _db.Campanas.Add(modelo);
+            await _db.SaveChangesAsync();
+            TempData["Mensaje"] = $"Campaña «{modelo.Nombre}» registrada correctamente.";
+            return RedirectToAction(nameof(Index));
+        }
+
+        public async Task<IActionResult> Edit(int id)
+        {
+            var c = await _db.Campanas.FindAsync(id);
+            if (c == null) return NotFound();
+            return View(c);
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Edit(int id, CampanaAmbiental modelo)
+        {
+            if (id != modelo.Id) return NotFound();
+            if (!ModelState.IsValid) return View(modelo);
+
+            var c = await _db.Campanas.FindAsync(id);
+            if (c == null) return NotFound();
+            c.Nombre = modelo.Nombre; c.Fecha = modelo.Fecha; c.Lugar = modelo.Lugar;
+            c.Responsable = modelo.Responsable; c.Descripcion = modelo.Descripcion;
+            await _db.SaveChangesAsync();
+            TempData["Mensaje"] = $"Campaña «{c.Nombre}» actualizada correctamente.";
+            return RedirectToAction(nameof(Index));
+        }
+
+        public async Task<IActionResult> Delete(int id)
+        {
+            var c = await _db.Campanas.AsNoTracking()
+                .Include(x => x.Participantes).Include(x => x.Recolecciones).Include(x => x.Materiales)
+                .AsSplitQuery()
+                .FirstOrDefaultAsync(x => x.Id == id);
+            if (c == null) return NotFound();
+            return View(c);
+        }
+
+        [HttpPost, ActionName("Delete")]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> DeleteConfirmed(int id)
+        {
+            var c = await _db.Campanas.Include(x => x.Participantes).Include(x => x.Recolecciones).Include(x => x.Materiales)
+                .AsSplitQuery()
+                .FirstOrDefaultAsync(x => x.Id == id);
+            if (c == null) return NotFound();
+
+            if (c.Participantes.Any())
+            {
+                TempData["Error"] = "No se puede eliminar: la campaña tiene participantes registrados.";
+                return RedirectToAction(nameof(Index));
+            }
+
+            // Las recolecciones y materiales quedan sin campaña (no se eliminan, solo se desvinculan).
+            foreach (var r in c.Recolecciones) r.CampanaId = null;
+            foreach (var m in c.Materiales) m.CampanaId = null;
+            _db.Campanas.Remove(c);
+            await _db.SaveChangesAsync();
+            TempData["Mensaje"] = "Campaña eliminada correctamente.";
+            return RedirectToAction(nameof(Index));
+        }
+    }
+}

@@ -1,0 +1,58 @@
+@model List<CampanaAmbiental>
+@{ ViewData["Title"] = "Campañas ambientales"; }
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="section-title mb-0"><i class="bi bi-flag"></i> Campañas ambientales</h2>
+    <a asp-action="Create" class="btn btn-eco"><i class="bi bi-plus-circle"></i> Nueva campaña</a>
+</div>
+
+<form method="get" class="row g-2 mb-3">
+    <div class="col-md-5">
+        <input type="text" name="buscar" value="@ViewBag.Buscar" class="form-control" placeholder="Buscar por nombre, lugar o responsable..." />
+    </div>
+    <div class="col-auto">
+        <button class="btn btn-outline-secondary"><i class="bi bi-search"></i> Buscar</button>
+    </div>
+</form>
+
+<div class="card form-card">
+<div class="table-responsive">
+<table class="table table-hover align-middle mb-0">
+    <thead>
+        <tr>
+            <th>Nombre</th>
+            <th>Fecha</th>
+            <th>Lugar</th>
+            <th>Responsable</th>
+            <th>Estado</th>
+            <th class="text-center">Participantes</th>
+            <th class="text-center">RAEE (Kg)</th>
+            <th class="text-end">Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (var c in Model)
+    {
+        <tr>
+            <td>@c.Nombre</td>
+            <td>@c.Fecha.ToString("dd/MM/yyyy")</td>
+            <td>@c.Lugar</td>
+            <td>@c.Responsable</td>
+            <td><span class="badge badge-estado-@(c.Estado.Replace(" ", "-"))">@c.Estado</span></td>
+            <td class="text-center">@c.Participantes.Count</td>
+            <td class="text-center">@c.Recolecciones.Sum(r => r.CantidadKg).ToString("0.##")</td>
+            <td class="text-end">
+                <a asp-action="Details" asp-route-id="@c.Id" class="btn btn-sm btn-outline-secondary" title="Ver detalle"><i class="bi bi-eye"></i></a>
+                <a asp-action="Edit" asp-route-id="@c.Id" class="btn btn-sm btn-outline-primary" title="Editar"><i class="bi bi-pencil"></i></a>
+                <a asp-action="Delete" asp-route-id="@c.Id" class="btn btn-sm btn-outline-danger" title="Eliminar"><i class="bi bi-trash"></i></a>
+            </td>
+        </tr>
+    }
+    @if (!Model.Any())
+    {
+        <tr><td colspan="8" class="text-center text-muted py-4">No hay campañas registradas.</td></tr>
+    }
+    </tbody>
+</table>
+</div>
+</div>

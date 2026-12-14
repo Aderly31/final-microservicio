@@ -1,0 +1,34 @@
+@model CampanaAmbiental
+@{ ViewData["Title"] = "Eliminar campaña"; }
+
+<h2 class="section-title text-danger"><i class="bi bi-exclamation-triangle"></i> Eliminar campaña</h2>
+
+<div class="card form-card p-4" style="max-width:640px;">
+    <p>¿Está seguro de eliminar la campaña <strong>«@Model.Nombre»</strong>?</p>
+    <ul class="small text-muted">
+        <li>Fecha: @Model.Fecha.ToString("dd/MM/yyyy") — Lugar: @Model.Lugar</li>
+        <li>Participantes registrados: @Model.Participantes.Count</li>
+        <li>Recolecciones registradas: @Model.Recolecciones.Count</li>
+    </ul>
+    @if (Model.Participantes.Any())
+    {
+        <div class="alert alert-warning">
+            <i class="bi bi-info-circle"></i> Esta campaña tiene participantes registrados y no podrá eliminarse
+            hasta que se eliminen o reasignen sus participantes.
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-secondary">
+            Las recolecciones y el material educativo relacionados quedarán sin campaña asociada, pero no se eliminarán.
+        </div>
+    }
+
+    <form asp-action="Delete" method="post">
+        <input type="hidden" asp-for="Id" />
+        <button type="submit" class="btn btn-danger" @(Model.Participantes.Any() ? "disabled" : "")>
+            <i class="bi bi-trash"></i> Sí, eliminar
+        </button>
+        <a asp-action="Index" class="btn btn-outline-secondary">Cancelar</a>
+    </form>
+</div>

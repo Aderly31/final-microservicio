@@ -1,0 +1,13 @@
+@model Participante
+@{ ViewData["Title"] = "Eliminar participante"; }
+
+<h2 class="section-title text-danger"><i class="bi bi-exclamation-triangle"></i> Eliminar participante</h2>
+
+<div class="card form-card p-4" style="max-width:600px;">
+    <p>¿Está seguro de eliminar a <strong>@Model.Nombre</strong> (@Model.Tipo) de la campaña «@(Model.Campana?.Nombre)»?</p>
+    <form asp-action="Delete" method="post">
+        <input type="hidden" asp-for="Id" />
+        <button type="submit" class="btn btn-danger"><i class="bi bi-trash"></i> Sí, eliminar</button>
+        <a asp-action="Index" class="btn btn-outline-secondary">Cancelar</a>
+    </form>
+</div>

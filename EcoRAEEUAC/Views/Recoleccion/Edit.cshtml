@@ -1,0 +1,55 @@
+@model RecoleccionRaee
+@{ ViewData["Title"] = "Editar recolección"; }
+
+<h2 class="section-title"><i class="bi bi-pencil"></i> Editar recolección de RAEE</h2>
+
+<div class="card form-card p-4" style="max-width:720px;">
+<form asp-action="Edit" method="post" novalidate>
+    <input type="hidden" asp-for="Id" />
+    <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+
+    <div class="row">
+        <div class="col-md-6 mb-3">
+            <label asp-for="TipoResiduo" class="form-label"></label>
+            <select asp-for="TipoResiduo" class="form-select" asp-items="new SelectList(RecoleccionRaee.Tipos)"></select>
+            <span asp-validation-for="TipoResiduo" class="text-danger small"></span>
+        </div>
+        <div class="col-md-6 mb-3">
+            <label asp-for="CantidadKg" class="form-label"></label>
+            <input asp-for="CantidadKg" class="form-control" type="text" inputmode="decimal" placeholder="Ej. 12.50" />
+            <span asp-validation-for="CantidadKg" class="text-danger small"></span>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-6 mb-3">
+            <label asp-for="LugarRecoleccion" class="form-label"></label>
+            <input asp-for="LugarRecoleccion" class="form-control" />
+            <span asp-validation-for="LugarRecoleccion" class="text-danger small"></span>
+        </div>
+        <div class="col-md-6 mb-3">
+            <label asp-for="Fecha" class="form-label"></label>
+            <input asp-for="Fecha" class="form-control" type="date" />
+            <span asp-validation-for="Fecha" class="text-danger small"></span>
+        </div>
+    </div>
+    <div class="mb-3">
+        <label asp-for="CampanaId" class="form-label"></label>
+        <select asp-for="CampanaId" class="form-select" asp-items="ViewBag.Campanas">
+            <option value="">-- Sin campaña asociada --</option>
+        </select>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Observaciones" class="form-label"></label>
+        <textarea asp-for="Observaciones" class="form-control" rows="2"></textarea>
+    </div>
+
+    <div class="d-flex gap-2">
+        <button type="submit" class="btn btn-eco"><i class="bi bi-save"></i> Guardar cambios</button>
+        <a asp-action="Index" class="btn btn-outline-secondary">Cancelar</a>
+    </div>
+</form>
+</div>
+
+@section Scripts {
+    @{ await Html.RenderPartialAsync("_ValidationScriptsPartial"); }
+}

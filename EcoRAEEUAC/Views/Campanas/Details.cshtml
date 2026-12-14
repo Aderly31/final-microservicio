@@ -1,0 +1,86 @@
+@model CampanaAmbiental
+@{ ViewData["Title"] = "Detalle de campaña"; }
+
+<h2 class="section-title"><i class="bi bi-flag"></i> @Model.Nombre</h2>
+
+<div class="card form-card p-4 mb-4">
+    <div class="row">
+        <div class="col-md-6">
+            <p><strong>Fecha:</strong> @Model.Fecha.ToString("dd/MM/yyyy")</p>
+            <p><strong>Lugar:</strong> @Model.Lugar</p>
+            <p><strong>Responsable:</strong> @Model.Responsable</p>
+        </div>
+        <div class="col-md-6">
+            <p><strong>Estado:</strong> <span class="badge badge-estado-@(Model.Estado.Replace(" ", "-"))">@Model.Estado</span></p>
+            <p><strong>Participantes:</strong> @Model.Participantes.Count</p>
+            <p><strong>RAEE recolectado:</strong> @Model.Recolecciones.Sum(r => r.CantidadKg).ToString("0.##") Kg</p>
+        </div>
+    </div>
+    @if (!string.IsNullOrWhiteSpace(Model.Descripcion))
+    {
+        <hr />
+        <p class="mb-0">@Model.Descripcion</p>
+    }
+</div>
+
+<div class="row g-3">
+    <div class="col-md-6">
+        <div class="card form-card p-3 h-100">
+            <h5><i class="bi bi-people"></i> Participantes (@Model.Participantes.Count)</h5>
+            <ul class="list-group list-group-flush">
+                @foreach (var p in Model.Participantes.OrderBy(x => x.Nombre))
+                {
+                    <li class="list-group-item d-flex justify-content-between">
+                        <span>@p.Nombre</span>
+                        <span class="badge bg-secondary">@p.Tipo</span>
+                    </li>
+                }
+                @if (!Model.Participantes.Any())
+                {
+                    <li class="list-group-item text-muted">Sin participantes registrados.</li>
+                }
+            </ul>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card form-card p-3 h-100">
+            <h5><i class="bi bi-trash3"></i> Recolecciones (@Model.Recolecciones.Count)</h5>
+            <ul class="list-group list-group-flush">
+                @foreach (var r in Model.Recolecciones.OrderByDescending(x => x.Fecha))
+                {
+                    <li class="list-group-item d-flex justify-content-between">
+                        <span>@r.TipoResiduo</span>
+                        <span>@r.CantidadKg.ToString("0.##") Kg</span>
+                    </li>
+                }
+                @if (!Model.Recolecciones.Any())
+                {
+                    <li class="list-group-item text-muted">Sin recolecciones registradas.</li>
+                }
+            </ul>
+        </div>
+    </div>
+    <div class="col-12">
+        <div class="card form-card p-3">
+            <h5><i class="bi bi-journal-richtext"></i> Material educativo relacionado (@Model.Materiales.Count)</h5>
+            <ul class="list-group list-group-flush">
+                @foreach (var m in Model.Materiales)
+                {
+                    <li class="list-group-item d-flex justify-content-between">
+                        <span>@m.Titulo</span>
+                        <span class="badge bg-info text-dark">@m.Tipo</span>
+                    </li>
+                }
+                @if (!Model.Materiales.Any())
+                {
+                    <li class="list-group-item text-muted">Sin material educativo relacionado.</li>
+                }
+            </ul>
+        </div>
+    </div>
+</div>
+
+<div class="mt-3">
+    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-outline-primary"><i class="bi bi-pencil"></i> Editar</a>
+    <a asp-action="Index" class="btn btn-outline-secondary">Volver al listado</a>
+</div>

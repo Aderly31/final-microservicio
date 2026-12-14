@@ -1,0 +1,59 @@
+@model Participante
+@{ ViewData["Title"] = "Registrar participante"; }
+@{
+    var tiposParticipante = new SelectList(new[] { "Estudiante", "Docente", "Ciudadano" });
+}
+
+<h2 class="section-title"><i class="bi bi-people"></i> Registrar participante</h2>
+
+<div class="card form-card p-4" style="max-width:720px;">
+<form asp-action="Create" method="post" novalidate>
+    <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+
+    <div class="mb-3">
+        <label asp-for="Nombre" class="form-label"></label>
+        <input asp-for="Nombre" class="form-control" placeholder="Nombres y apellidos" />
+        <span asp-validation-for="Nombre" class="text-danger small"></span>
+    </div>
+    <div class="row">
+        <div class="col-md-6 mb-3">
+            <label asp-for="Tipo" class="form-label"></label>
+            <select asp-for="Tipo" class="form-select" asp-items="tiposParticipante"></select>
+            <span asp-validation-for="Tipo" class="text-danger small"></span>
+        </div>
+        <div class="col-md-6 mb-3">
+            <label asp-for="Documento" class="form-label"></label>
+            <input asp-for="Documento" class="form-control" placeholder="DNI o código de estudiante" />
+            <span asp-validation-for="Documento" class="text-danger small"></span>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-6 mb-3">
+            <label asp-for="Email" class="form-label"></label>
+            <input asp-for="Email" class="form-control" placeholder="correo@uandina.edu.pe" />
+            <span asp-validation-for="Email" class="text-danger small"></span>
+        </div>
+        <div class="col-md-6 mb-3">
+            <label asp-for="Telefono" class="form-label"></label>
+            <input asp-for="Telefono" class="form-control" placeholder="9 dígitos" />
+            <span asp-validation-for="Telefono" class="text-danger small"></span>
+        </div>
+    </div>
+    <div class="mb-3">
+        <label asp-for="CampanaId" class="form-label"></label>
+        <select asp-for="CampanaId" class="form-select" asp-items="ViewBag.Campanas">
+            <option value="">-- Seleccione una campaña --</option>
+        </select>
+        <span asp-validation-for="CampanaId" class="text-danger small"></span>
+    </div>
+
+    <div class="d-flex gap-2">
+        <button type="submit" class="btn btn-eco"><i class="bi bi-save"></i> Registrar</button>
+        <a asp-action="Index" class="btn btn-outline-secondary">Cancelar</a>
+    </div>
+</form>
+</div>
+
+@section Scripts {
+    @{ await Html.RenderPartialAsync("_ValidationScriptsPartial"); }
+}
