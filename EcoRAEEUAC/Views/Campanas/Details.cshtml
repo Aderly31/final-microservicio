@@ -32,7 +32,7 @@
                 {
                     <li class="list-group-item d-flex justify-content-between">
                         <span>@p.Nombre</span>
-                        <span class="badge bg-secondary">@p.Tipo</span>
+                        <span class="badge badge-tag">@p.Tipo</span>
                     </li>
                 }
                 @if (!Model.Participantes.Any())
@@ -68,7 +68,7 @@
                 {
                     <li class="list-group-item d-flex justify-content-between">
                         <span>@m.Titulo</span>
-                        <span class="badge bg-info text-dark">@m.Tipo</span>
+                        <span class="badge badge-tag">@m.Tipo</span>
                     </li>
                 }
                 @if (!Model.Materiales.Any())

@@ -2,104 +2,79 @@
     ViewData["Title"] = "Inicio";
 }
 
-<div class="hero-eco mb-4">
-    <div class="row align-items-center">
-        <div class="col-lg-8">
-            <h1><i class="bi bi-recycle"></i> EcoRAEE UAC</h1>
-            <p class="lead mb-1">
-                Gestión y sensibilización del manejo de Residuos de Aparatos Eléctricos y Electrónicos (RAEE)
-                en la Universidad Andina del Cusco.
-            </p>
-            <p class="mb-0 opacity-75">
-                Plataforma de la Comisión de Responsabilidad Social Universitaria para administrar campañas
-                ambientales, registrar participantes, difundir material educativo y medir el impacto social.
-            </p>
-        </div>
-        <div class="col-lg-4 text-lg-end mt-3 mt-lg-0">
-            <a asp-controller="Campanas" asp-action="Create" class="btn btn-light btn-lg">
-                <i class="bi bi-plus-circle"></i> Nueva campaña
-            </a>
-        </div>
-    </div>
-</div>
+<section class="hero-eco mb-5">
+    <p class="hero-eyebrow">Comisión de Responsabilidad Social Universitaria</p>
+    <h1>Lo que la universidad recicla, medido y a la vista.</h1>
+    <p class="hero-lead">
+        EcoRAEE UAC registra cada campaña, cada participante y cada kilogramo de aparatos eléctricos y
+        electrónicos recolectado en la Universidad Andina del Cusco, para que la gestión ambiental deje
+        de ser una lista suelta y se convierta en un indicador que se puede sustentar.
+    </p>
+    <a asp-controller="Campanas" asp-action="Create" class="hero-cta">Registrar una nueva campaña →</a>
+</section>
 
-<div class="row g-3 mb-4">
-    <div class="col-md-3 col-6">
-        <div class="card stat-card bg-eco-verde p-3">
+<section class="stat-row mb-5">
+    <div class="stat-col">
+        <div class="card stat-card bg-eco-verde">
             <div class="stat-num">@ViewBag.TotalCampanas</div>
-            <div class="stat-label"><i class="bi bi-flag"></i> Campañas registradas</div>
+            <div class="stat-label">Campañas registradas</div>
         </div>
     </div>
-    <div class="col-md-3 col-6">
-        <div class="card stat-card bg-eco-azul p-3">
+    <div class="stat-col">
+        <div class="card stat-card bg-eco-azul">
             <div class="stat-num">@ViewBag.TotalParticipantes</div>
-            <div class="stat-label"><i class="bi bi-people"></i> Participantes</div>
+            <div class="stat-label">Participantes</div>
         </div>
     </div>
-    <div class="col-md-3 col-6">
-        <div class="card stat-card bg-eco-ambar p-3">
+    <div class="stat-col">
+        <div class="card stat-card bg-eco-ambar">
             <div class="stat-num">@ViewBag.TotalMateriales</div>
-            <div class="stat-label"><i class="bi bi-journal-richtext"></i> Material educativo</div>
+            <div class="stat-label">Material educativo publicado</div>
         </div>
     </div>
-    <div class="col-md-3 col-6">
-        <div class="card stat-card bg-eco-morado p-3">
-            <div class="stat-num">@(((decimal)ViewBag.TotalRaeeKg).ToString("0.##")) kg</div>
-            <div class="stat-label"><i class="bi bi-trash3"></i> RAEE recolectados</div>
+    <div class="stat-col">
+        <div class="card stat-card bg-eco-morado">
+            <div class="stat-num">@(((decimal)ViewBag.TotalRaeeKg).ToString("0.##")) <span>Kg</span></div>
+            <div class="stat-label">RAEE recolectado en total</div>
         </div>
     </div>
-</div>
+</section>
 
 <h2 class="section-title">Módulos del sistema</h2>
-<div class="row g-3">
-    <div class="col-md-6 col-lg-4">
-        <div class="card card-modulo p-3">
-            <div class="d-flex align-items-center gap-3 mb-2">
-                <div class="icono-modulo"><i class="bi bi-flag"></i></div>
-                <h5 class="mb-0">Campañas ambientales</h5>
-            </div>
-            <p class="text-muted small">Registra nombre, fecha, lugar, responsable y descripción de cada campaña.</p>
-            <a asp-controller="Campanas" asp-action="Index" class="btn btn-eco btn-sm mt-auto">Ingresar <i class="bi bi-arrow-right"></i></a>
-        </div>
-    </div>
-    <div class="col-md-6 col-lg-4">
-        <div class="card card-modulo p-3">
-            <div class="d-flex align-items-center gap-3 mb-2">
-                <div class="icono-modulo"><i class="bi bi-people"></i></div>
-                <h5 class="mb-0">Participantes</h5>
-            </div>
-            <p class="text-muted small">Estudiantes, docentes responsables y ciudadanos beneficiarios por campaña.</p>
-            <a asp-controller="Participantes" asp-action="Index" class="btn btn-eco btn-sm mt-auto">Ingresar <i class="bi bi-arrow-right"></i></a>
-        </div>
-    </div>
-    <div class="col-md-6 col-lg-4">
-        <div class="card card-modulo p-3">
-            <div class="d-flex align-items-center gap-3 mb-2">
-                <div class="icono-modulo"><i class="bi bi-journal-richtext"></i></div>
-                <h5 class="mb-0">Material educativo</h5>
-            </div>
-            <p class="text-muted small">Infografías, videos, documentos PDF y noticias ambientales.</p>
-            <a asp-controller="MaterialEducativo" asp-action="Index" class="btn btn-eco btn-sm mt-auto">Ingresar <i class="bi bi-arrow-right"></i></a>
-        </div>
-    </div>
-    <div class="col-md-6 col-lg-4">
-        <div class="card card-modulo p-3">
-            <div class="d-flex align-items-center gap-3 mb-2">
-                <div class="icono-modulo"><i class="bi bi-trash3"></i></div>
-                <h5 class="mb-0">Recolección RAEE</h5>
-            </div>
-            <p class="text-muted small">Tipo de residuo, cantidad recolectada, lugar y fecha.</p>
-            <a asp-controller="Recoleccion" asp-action="Index" class="btn btn-eco btn-sm mt-auto">Ingresar <i class="bi bi-arrow-right"></i></a>
-        </div>
-    </div>
-    <div class="col-md-6 col-lg-4">
-        <div class="card card-modulo p-3">
-            <div class="d-flex align-items-center gap-3 mb-2">
-                <div class="icono-modulo"><i class="bi bi-bar-chart-line"></i></div>
-                <h5 class="mb-0">Reportes e indicadores</h5>
-            </div>
-            <p class="text-muted small">Participantes por campaña, RAEE recolectado e indicadores de impacto.</p>
-            <a asp-controller="Reportes" asp-action="Index" class="btn btn-eco btn-sm mt-auto">Ver reportes <i class="bi bi-arrow-right"></i></a>
-        </div>
-    </div>
-</div>
+<ul class="index-list mb-4">
+    <li class="index-item accent-barro">
+        <a asp-controller="Campanas" asp-action="Index" class="index-link">
+            <span class="index-title">Campañas ambientales</span>
+            <span class="index-text">Nombre, fecha, lugar, responsable y descripción de cada campaña.</span>
+            <span class="index-go">Ingresar →</span>
+        </a>
+    </li>
+    <li class="index-item accent-institucional">
+        <a asp-controller="Participantes" asp-action="Index" class="index-link">
+            <span class="index-title">Participantes</span>
+            <span class="index-text">Estudiantes, docentes responsables y ciudadanos beneficiarios por campaña.</span>
+            <span class="index-go">Ingresar →</span>
+        </a>
+    </li>
+    <li class="index-item accent-oro">
+        <a asp-controller="MaterialEducativo" asp-action="Index" class="index-link">
+            <span class="index-title">Material educativo</span>
+            <span class="index-text">Infografías, videos, documentos PDF y noticias ambientales.</span>
+            <span class="index-go">Ingresar →</span>
+        </a>
+    </li>
+    <li class="index-item accent-andino">
+        <a asp-controller="Recoleccion" asp-action="Index" class="index-link">
+            <span class="index-title">Recolección RAEE</span>
+            <span class="index-text">Tipo de residuo, cantidad recolectada, lugar y fecha.</span>
+            <span class="index-go">Ingresar →</span>
+        </a>
+    </li>
+    <li class="index-item accent-vino">
+        <a asp-controller="Reportes" asp-action="Index" class="index-link">
+            <span class="index-title">Reportes e indicadores</span>
+            <span class="index-text">Participantes por campaña, RAEE recolectado e indicadores de impacto.</span>
+            <span class="index-go">Ver reportes →</span>
+        </a>
+    </li>
+</ul>

@@ -1,78 +1,234 @@
+/* =====================================================================
+   EcoRAEE UAC — hoja de estilo
+   Dirección: un informe ambiental institucional para una universidad
+   andina, no un panel de SaaS genérico. Piedra, barro y tinta de
+   archivo; los números hacen el trabajo, no los degradados.
+   ===================================================================== */
+
 :root {
-  --eco-verde-900: #0b3d26;
-  --eco-verde-700: #15703d;
-  --eco-verde-600: #1a8a4b;
-  --eco-verde-500: #22a85c;
-  --eco-verde-100: #e5f5ea;
-  --eco-azul-700: #0f5f66;
-  --eco-gris-100: #f4f7f5;
+  --tinta: #211c16;        /* texto, casi negro con tibieza */
+  --papel: #efe9dc;        /* fondo general: piedra/papel */
+  --papel-alto: #faf7f0;   /* paneles y tarjetas, un tono por encima del fondo */
+  --piedra: #cabfa6;       /* líneas finas, bordes */
+  --piedra-oscura: #9c8f72;
+  --barro: #a33d18;        /* acento: campañas, llamados a la acción */
+  --barro-oscuro: #7e2f12;
+  --institucional: #15315c;/* acento: participantes, enlaces, estructura */
+  --institucional-claro: #28497f;
+  --oro: #8a6a2b;           /* acento: material educativo */
+  --andino: #1f4d3e;        /* acento: recolección RAEE */
+  --andino-claro: #2c6b56;
+  --vino: #5b3a52;          /* acento: reportes */
 }
+
+* { box-sizing: border-box; }
+
+html { background: var(--papel); }
 
 body {
-  background-color: var(--eco-gris-100);
-  font-family: "Segoe UI", Roboto, Arial, sans-serif;
-  color: #1b2b22;
+  background-color: var(--papel);
+  font-family: "Inter", "Segoe UI", Arial, sans-serif;
+  color: var(--tinta);
+  font-size: 1rem;
 }
 
+h1, h2, h3, h4, h5, .section-title, .hero-eco h1 {
+  font-family: "Zilla Slab", Georgia, serif;
+  color: var(--tinta);
+  font-weight: 600;
+}
+
+a { color: var(--institucional); }
+a:hover { color: var(--barro); }
+
+/* Foco visible para teclado, en todo el sitio */
+a:focus-visible, button:focus-visible, .btn:focus-visible,
+input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 2px solid var(--barro);
+  outline-offset: 2px;
+}
+.form-control:focus, .form-select:focus {
+  border-color: var(--institucional-claro);
+  box-shadow: 0 0 0 .2rem rgba(21, 49, 92, .15);
+}
+
+/* ---------- Cabecera (masthead, sin degradado) ---------- */
 .navbar-eco {
-  background: linear-gradient(90deg, var(--eco-verde-900), var(--eco-verde-700));
+  background: var(--institucional);
+  border-bottom: 3px solid var(--barro);
+  padding-top: .65rem;
+  padding-bottom: .65rem;
 }
-.navbar-eco .brand-sub { font-size: .7rem; opacity: .85; }
-.navbar-eco .nav-link { color: #e9f7ee; font-weight: 500; }
+.navbar-eco .navbar-brand { font-family: "Zilla Slab", Georgia, serif; line-height: 1.1; }
+.navbar-eco .navbar-brand strong { font-size: 1.2rem; letter-spacing: .01em; }
+.navbar-eco .brand-mark { font-size: 1.3rem; color: #e7c56a; }
+.navbar-eco .brand-sub { font-family: "Inter", sans-serif; font-size: .68rem; opacity: .75; font-weight: 400; }
+.navbar-eco .nav-link { color: #e9e4d6; font-weight: 500; font-size: .94rem; }
 .navbar-eco .nav-link:hover { color: #ffffff; }
+.navbar-eco .nav-link i { opacity: .8; }
 
-.footer-eco { background: #ffffff; color: #495a50; }
+.footer-eco { background: var(--papel); color: var(--piedra-oscura); border-top: 1px solid var(--piedra) !important; }
+.footer-eco strong { color: var(--tinta); }
 
+/* ---------- Hero de inicio ---------- */
 .hero-eco {
-  background: linear-gradient(120deg, var(--eco-verde-900) 0%, var(--eco-verde-600) 60%, var(--eco-azul-700) 100%);
-  color: #fff;
-  border-radius: 1rem;
-  padding: 2.75rem 2rem;
+  max-width: 50rem;
+  padding: 1rem 0 .5rem;
 }
-.hero-eco h1 { font-weight: 700; }
-.hero-eco .lead { opacity: .95; }
-
-.card-modulo {
-  border: none;
-  border-radius: .9rem;
-  box-shadow: 0 2px 10px rgba(11, 61, 38, .08);
-  transition: transform .15s ease, box-shadow .15s ease;
-  height: 100%;
+.hero-eyebrow {
+  font-family: "Inter", sans-serif;
+  font-weight: 600;
+  color: var(--barro);
+  margin-bottom: .5rem;
+  font-size: .92rem;
 }
-.card-modulo:hover { transform: translateY(-3px); box-shadow: 0 10px 22px rgba(11, 61, 38, .14); }
-.card-modulo .icono-modulo {
-  width: 52px; height: 52px; border-radius: 14px;
-  display: flex; align-items: center; justify-content: center;
-  background: var(--eco-verde-100); color: var(--eco-verde-700); font-size: 1.5rem;
-}
-
-.stat-card {
-  border: none; border-radius: .9rem; color: #fff;
-  box-shadow: 0 4px 14px rgba(0,0,0,.08);
-}
-.stat-card .stat-num { font-size: 2.1rem; font-weight: 700; line-height: 1; }
-.stat-card .stat-label { font-size: .85rem; opacity: .9; }
-.bg-eco-verde { background: linear-gradient(135deg, var(--eco-verde-700), var(--eco-verde-500)); }
-.bg-eco-azul { background: linear-gradient(135deg, #0a4a50, var(--eco-azul-700)); }
-.bg-eco-ambar { background: linear-gradient(135deg, #8a5a15, #d99a2b); }
-.bg-eco-morado { background: linear-gradient(135deg, #4a2d6e, #7a4fb0); }
-
-.badge-estado-Planificada { background: #0f5f66 !important; }
-.badge-estado-En-curso { background: var(--eco-verde-600) !important; }
-.badge-estado-Finalizada { background: #6c757d !important; }
-
-.table thead th { background: var(--eco-verde-100); color: var(--eco-verde-900); border-bottom: none; }
-.table-hover tbody tr:hover { background-color: #f1faf4; }
-
-.section-title {
-  color: var(--eco-verde-900);
-  font-weight: 700;
-  border-left: 5px solid var(--eco-verde-600);
-  padding-left: .6rem;
+.hero-eco h1 {
+  font-size: 2.35rem;
+  line-height: 1.15;
   margin-bottom: 1rem;
 }
+.hero-lead {
+  font-size: 1.08rem;
+  line-height: 1.55;
+  color: #41392c;
+  max-width: 42rem;
+}
+.hero-cta {
+  display: inline-block;
+  margin-top: .75rem;
+  font-family: "Zilla Slab", serif;
+  font-weight: 600;
+  font-size: 1.02rem;
+  color: var(--barro);
+  text-decoration: none;
+  border-bottom: 2px solid var(--barro);
+  padding-bottom: 2px;
+}
+.hero-cta:hover { color: var(--barro-oscuro); border-color: var(--barro-oscuro); }
 
-.form-card { border: none; border-radius: 1rem; box-shadow: 0 4px 18px rgba(11,61,38,.08); }
+/* ---------- Fila de indicadores: columnas con regla superior, sin relleno de color ---------- */
+.stat-row { display: flex; flex-wrap: wrap; gap: 0; border-top: 1px solid var(--piedra); border-bottom: 1px solid var(--piedra); }
+.stat-col { flex: 1 1 12rem; min-width: 11rem; }
+.stat-card {
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  border-left: 1px solid var(--piedra);
+  padding: 1.1rem 1.2rem;
+  height: 100%;
+  color: var(--tinta);
+  box-shadow: none;
+}
+.stat-col:first-child .stat-card { border-left: none; }
+.stat-card .stat-num {
+  font-family: "Zilla Slab", serif;
+  font-weight: 700;
+  font-size: 2.1rem;
+  line-height: 1;
+}
+.stat-card .stat-num span { font-size: 1.1rem; font-weight: 600; }
+.stat-card .stat-label { font-family: "Inter", sans-serif; font-size: .84rem; color: #5b5240; margin-top: .3rem; }
+.bg-eco-verde .stat-num { color: var(--andino); border-top: 3px solid var(--andino); padding-top: .4rem; display: inline-block; }
+.bg-eco-azul .stat-num { color: var(--institucional); border-top: 3px solid var(--institucional); padding-top: .4rem; display: inline-block; }
+.bg-eco-ambar .stat-num { color: var(--oro); border-top: 3px solid var(--oro); padding-top: .4rem; display: inline-block; }
+.bg-eco-morado .stat-num { color: var(--vino); border-top: 3px solid var(--vino); padding-top: .4rem; display: inline-block; }
+/* uso aislado como chip (p. ej. total de Kg en Recolección): ahí sí lleva color sólido, es el único momento con relleno */
+.badge.bg-eco-verde { background: var(--andino) !important; color: var(--papel-alto); border: none; font-weight: 600; }
 
-.btn-eco { background: var(--eco-verde-600); border-color: var(--eco-verde-600); color: #fff; }
-.btn-eco:hover { background: var(--eco-verde-700); border-color: var(--eco-verde-700); color: #fff; }
+/* ---------- Lista-índice de módulos (en vez de tarjetas idénticas) ---------- */
+.index-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--piedra); }
+.index-item { border-bottom: 1px solid var(--piedra); border-left: 4px solid transparent; transition: border-color .1s ease; }
+.index-item.accent-barro { border-left-color: var(--barro); }
+.index-item.accent-institucional { border-left-color: var(--institucional); }
+.index-item.accent-oro { border-left-color: var(--oro); }
+.index-item.accent-andino { border-left-color: var(--andino); }
+.index-item.accent-vino { border-left-color: var(--vino); }
+.index-link {
+  display: grid;
+  grid-template-columns: 14rem 1fr auto;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.2rem;
+  text-decoration: none;
+  color: var(--tinta);
+}
+.index-link:hover { background: var(--papel-alto); }
+.index-title { font-family: "Zilla Slab", serif; font-weight: 600; font-size: 1.12rem; color: var(--tinta); }
+.index-text { font-size: .92rem; color: #574e3e; }
+.index-go { font-weight: 600; font-size: .9rem; color: var(--institucional); white-space: nowrap; }
+.index-item:hover .index-go { color: var(--barro); }
+@media (max-width: 767px) {
+  .index-link { grid-template-columns: 1fr; gap: .25rem; }
+}
+
+/* ---------- Tarjetas de contenido (material educativo) ---------- */
+.card-modulo {
+  border: 1px solid var(--piedra);
+  border-top: 3px solid var(--institucional);
+  border-radius: 2px;
+  background: var(--papel-alto);
+  box-shadow: none;
+  height: 100%;
+  transition: none;
+}
+.card-modulo:hover { transform: none; box-shadow: none; border-color: var(--piedra-oscura); }
+.card-modulo .icono-modulo { display: none; } /* el marcador vive en el borde superior, no en un ícono repetido */
+
+/* ---------- Paneles de formulario y de listado ---------- */
+.form-card {
+  border: 1px solid var(--piedra) !important;
+  border-radius: 3px;
+  background: var(--papel-alto);
+  box-shadow: none;
+}
+.form-card .form-label { font-weight: 600; color: var(--tinta); font-size: .92rem; }
+.form-control, .form-select { border-color: var(--piedra-oscura); background: #fff; }
+
+/* ---------- Etiqueta de sección ---------- */
+.section-title {
+  color: var(--tinta);
+  font-weight: 600;
+  border-left: 3px solid var(--barro);
+  padding-left: .65rem;
+  margin-bottom: 1.1rem;
+  font-size: 1.5rem;
+}
+
+/* ---------- Botones ---------- */
+.btn-eco { background: var(--andino); border-color: var(--andino); color: #fff; font-weight: 600; border-radius: 3px; }
+.btn-eco:hover { background: var(--andino-claro); border-color: var(--andino-claro); color: #fff; }
+.btn-outline-secondary, .btn-outline-primary, .btn-outline-danger { border-radius: 3px; }
+
+/* ---------- Tablas ---------- */
+.table thead th {
+  background: var(--institucional);
+  color: var(--papel-alto);
+  border-bottom: none;
+  font-weight: 600;
+  font-size: .85rem;
+  text-transform: none;
+}
+.table { border-color: var(--piedra); }
+.table-hover tbody tr:hover { background-color: #efe6cf; }
+.table td, .table th { border-color: var(--piedra); }
+
+/* ---------- Badges de tipo (reemplaza bg-secondary / bg-info genéricos) ---------- */
+.badge-tag {
+  background: transparent;
+  border: 1px solid var(--piedra-oscura);
+  color: var(--tinta);
+  font-weight: 600;
+  font-size: .72rem;
+  padding: .35em .6em;
+  border-radius: 2px;
+}
+
+/* ---------- Estado de campaña ---------- */
+.badge-estado-Planificada { background: var(--institucional) !important; }
+.badge-estado-En-curso { background: var(--andino) !important; }
+.badge-estado-Finalizada { background: var(--piedra-oscura) !important; }
+
+/* ---------- Alertas ---------- */
+.alert-success { background: #e4ece3; border-color: var(--andino); color: #163227; }
+.alert-danger { background: #f3e2db; border-color: var(--barro); color: #5a1f0c; }
+.alert-light { background: var(--papel-alto); border-color: var(--piedra); }
