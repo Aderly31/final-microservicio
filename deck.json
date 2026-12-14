@@ -3,7 +3,7 @@
   "course": "Arquitectura Orientada a Servicios · Responsabilidad Social · Unidad 03",
   "group": "Informe Final y Sustentación",
   "slides": [
-    {"type":"cover","kicker":"Responsabilidad Social Universitaria · Unidad 03","title":"EcoRAEE UAC","subtitle":"Aplicativo web para la gestión y sensibilización del manejo de RAEE en la Universidad Andina del Cusco","teacher":"Monzón Condori, Luis Alvaro","members":["Huillca Monterola Aderly Aldair"],"institution":"Universidad Andina del Cusco · Ingeniería de Sistemas · Cusco, Perú"},
+    {"type":"cover","kicker":"Responsabilidad Social Universitaria · Unidad 03","title":"EcoRAEE UAC","subtitle":"Aplicativo web para la gestión y sensibilización del manejo de RAEE en la Universidad Andina del Cusco","teacher":"Monzón Condori, Luis Alvaro","members":["Huillca Monterola Aderly Aldair","Suárez Condori, Juan Gabriel"],"institution":"Universidad Andina del Cusco · Ingeniería de Sistemas · Cusco, Perú"},
 
     {"type":"visual","kicker":"Planteamiento del problema","title":"Las campañas de RAEE se gestionaban de forma dispersa","source":"Fuente: Responsabilidad Social – Descripción – Unidad 03",
      "stats":[{"value":"0","label":"repositorio institucional de evidencias antes del sistema"},{"value":"5","label":"módulos funcionales requeridos por la guía","hl":true},{"value":"D.S. 001-2012","label":"Reglamento Nacional de Gestión de RAEE (MINAM)"}],
@@ -43,12 +43,31 @@
      "rows":[[{"title":"Presentación","text":"Vistas Razor + Bootstrap 5"},{"title":"Aplicación","text":"Controladores MVC (.NET 8)"},{"title":"Dominio","text":"Modelos + reglas de negocio"},{"title":"Datos","text":"Entity Framework Core + Pomelo"},{"title":"Persistencia","text":"MySQL 8","hl":true}]],
      "callout":{"label":"Despliegue:","text":"Docker Compose levanta la app y MySQL en una red propia, con volúmenes para datos y archivos subidos."}},
 
+    {"type":"columns","kicker":"Arquitectura en capas · detalle","title":"Cada carpeta del proyecto es una sola capa","source":"Estructura real del proyecto EcoRAEEUAC/",
+     "columns":[
+       {"kicker":"Capa 1 · UI","title":"Presentación","text":"Views/ (Razor), wwwroot/css/site.css, Bootstrap 5 y Chart.js: formularios, listados y el panel de Reportes."},
+       {"kicker":"Capa 2 · Orquestación","title":"Aplicación","text":"Controllers/: un controlador por módulo (Campañas, Participantes, Material, Recolección, Reportes)."},
+       {"kicker":"Capa 3 · Reglas","title":"Dominio","text":"Models/: las 4 entidades del sistema, con sus validaciones (DataAnnotations) de C#."},
+       {"kicker":"Capa 4 · Persistencia","title":"Datos","text":"Data/AppDbContext.cs: Entity Framework Core con el proveedor Pomelo, sobre MySQL 8.","hl":true}
+     ],
+     "callout":{"label":"Un archivo, una responsabilidad:","text":"cada controlador atiende un único módulo; cada modelo representa una única tabla."}},
+
     {"type":"flow","kicker":"Modelo de datos","title":"Campañas es la entidad central; todo cuelga de ella","source":"Tabla 3 · schema_bd.sql (MySQL 8)",
      "rows":[
        [{"title":"Campanas","text":"Nombre, fecha, lugar, responsable","hl":true}],
        {"nodes":[{"title":"Participantes","text":"N a 1 · obligatoria"},{"title":"Materiales","text":"N a 1 · opcional"},{"title":"Recolecciones","text":"N a 1 · opcional"}],"arrows":false}
      ],
      "callout":{"label":"Integridad referencial:","text":"sin participantes se puede borrar la campaña; con participantes, no (ON DELETE RESTRICT)."}},
+
+    {"type":"visual","kicker":"Modelo de datos · detalle","title":"Las 4 tablas de ecoraee_db, columna por columna","source":"Generado con mysqldump --no-data sobre MySQL 8 en ejecución",
+     "table":{"headers":["Tabla","Campos principales","Relación"],"colW":[1.3,2.7,1.2],"align":["l","l","l"],"fs":12,"compact":true,
+       "rows":[
+         ["Campanas","Id, Nombre, Fecha, Lugar, Responsable, Descripcion","Entidad central"],
+         ["Participantes","Id, Nombre, Tipo, Documento, Email, Telefono, FechaRegistro","CampanaId · N a 1 obligatoria"],
+         ["Materiales","Id, Titulo, Tipo, Descripcion, UrlRecurso, FechaPublicacion","CampanaId · N a 1 opcional"],
+         ["Recolecciones","Id, TipoResiduo, CantidadKg, LugarRecoleccion, Fecha, Observaciones","CampanaId · N a 1 opcional"]
+       ]},
+     "callout":{"label":"Tipos de dato:","text":"varchar para texto corto, datetime para fechas y decimal(10,2) para los Kg recolectados; el detalle completo está en schema_bd.sql."}},
 
     {"type":"case","kicker":"Demostración","title":"Una campaña real registrada de principio a fin",
      "chips":[{"text":"Jornada Navideña EcoRAEE 2026","tag":"Campaña","color":"cyan"},{"text":"Plaza de Armas - Cusco","tag":"Lugar","color":"mag"}],
@@ -64,9 +83,9 @@
      "chart":{"type":"bar","title":"RAEE recolectado por tipo (Kg)","labels":["Televisores","Computadoras","Celulares","Electrodom.","Cables","Otros","Pilas"],"series":[{"name":"Kg","values":[60.00,45.20,28.20,22.75,12.00,9.80,3.10]}]},
      "panel":{"label":"Lectura","text":"Televisores y computadoras concentran el **58 %** del peso total recolectado (181.05 Kg)."}},
 
-    {"type":"table","kicker":"Verificación","title":"38 casos de prueba, 38 conformes",
-     "headers":["Módulo","Casos verificados"],
-     "rows":[["Campañas","Alta, edición, validación de nombre obligatorio, eliminación con/sin participantes"],["Participantes","Alta con campaña, validaciones de teléfono y nombre"],["Material educativo","Subida real de archivo PDF, validación sin archivo ni enlace"],["Recolección RAEE","Alta, validación de cantidad mayor que 0"],["Reportes","Cálculo de indicadores, exportación a CSV"]],
+    {"type":"visual","kicker":"Verificación","title":"38 casos de prueba, 38 conformes",
+     "table":{"headers":["Módulo","Casos verificados"],"colW":[1,3],"align":["l","l"],"fs":13,
+       "rows":[["Campañas","Alta, edición, validación de nombre obligatorio, eliminación con/sin participantes"],["Participantes","Alta con campaña, validaciones de teléfono y nombre"],["Material educativo","Subida real de archivo PDF, validación sin archivo ni enlace"],["Recolección RAEE","Alta, validación de cantidad mayor que 0"],["Reportes","Cálculo de indicadores, exportación a CSV"]]},
      "callout":{"label":"Suite automatizada (Python + requests):","text":"simula el navegador real, con token antifalsificación incluido → **38 / 38** superados."}},
 
     {"type":"cards","kicker":"Hallazgos durante la verificación","title":"Dos fallas detectadas y corregidas antes de entregar","numbered":true,
@@ -81,6 +100,6 @@
        "Pomelo Foundation. (2024). Pomelo.EntityFrameworkCore.MySql (Version 8.0.2) [Software]. https://github.com/PomeloFoundation/Pomelo.EntityFrameworkCore.MySql"
      ]},
 
-    {"type":"closing","kicker":"EcoRAEE UAC","title":"¡Gracias!","subtitle":"¿Preguntas?","names":["Huillca Monterola Aderly Aldair"],"line":"Docente: Monzón Condori, Luis Alvaro · Arquitectura Orientada a Servicios 2026-2"}
+    {"type":"closing","kicker":"EcoRAEE UAC","title":"¡Gracias!","subtitle":"¿Preguntas?","names":["Huillca Monterola Aderly Aldair","Suárez Condori, Juan Gabriel"],"line":"Docente: Monzón Condori, Luis Alvaro · Arquitectura Orientada a Servicios 2026-2"}
   ]
 }
